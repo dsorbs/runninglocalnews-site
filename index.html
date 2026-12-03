@@ -215,17 +215,18 @@
   /* LED ticker in place of the tile band */
   .ticker{position:relative;background:#050505;border-top:3px solid #000;border-bottom:4px solid #000;height:46px;overflow:hidden;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:22px;line-height:46px;color:var(--yellow);text-shadow:0 0 8px rgba(252,204,10,.55)}
   .ticker::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 58%,rgba(0,0,0,.9) 62%) 0 0/3px 3px;pointer-events:none}
-  .ticker-track{display:inline-block;white-space:nowrap;padding-left:100%;animation:tick 42s linear infinite;will-change:transform}
+  .ticker-track{display:inline-block;white-space:nowrap;animation:tick 42s linear infinite;will-change:transform}
   .ticker:hover .ticker-track{animation-play-state:paused}
   .ticker-track b{font-weight:400;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.4)}
   .ticker-track i{font-style:normal;color:var(--red);margin:0 18px;text-shadow:none}
   .ticker-track a{color:inherit;text-decoration:none}
   .ticker-track a:hover{color:#fff}
   .ticker-track .stamp{color:#fff;opacity:.8}
-  .ticker-track .bl{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;text-align:center;font-size:22px;letter-spacing:0;margin:0 2px;vertical-align:-4px;color:#fff;text-shadow:none}
+  .ticker-track .bl{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;text-align:center;font-size:24px;letter-spacing:0;margin:0 2px;vertical-align:3px;color:#fff;text-shadow:none}
   .ticker-track .bl.wide{width:auto;padding:0 9px;border-radius:16px;font-size:17px}
   .bl-123{background:#EE352E}.bl-456{background:#00933C}.bl-7{background:#B933AD}.bl-ace{background:#0039A6}.bl-bdfm{background:#FF6319}.bl-g{background:#6CBE45}.bl-jz{background:#996633}.bl-l{background:#A7A9AC;color:#111}.bl-nqrw{background:#FCCC0A;color:#111}.bl-s{background:#808183}
-  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+  .ticker-track .bl-nqrw,.ticker-track .bl-l{-webkit-text-stroke:1.3px #111}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(var(--shift,-100%))}}
   @media (prefers-reduced-motion:reduce){.ticker-track{animation:none;padding-left:16px}}
 </style>
 </head>
@@ -1269,7 +1270,9 @@
   (function subwayTicker(){
     var ticker = document.getElementById('ticker');
     if (!ticker || !window.fetch || !window.TextDecoder) return;
-    var STATION = { name: '116 St–Columbia', stop: '117', feed: 'nyct%2Fgtfs', dirs: { N: 'Uptown', S: 'Downtown' } };
+    // the board: Times Sq-42 St, the 1/2/3 and N/Q/R/W platforms (the 7 and the shuttle run crosstown, so their directions aren't uptown/downtown)
+    var STATION = { name: 'Times Sq–42 St', dirs: { N: 'Uptown', S: 'Downtown' },
+                    stops: [ { id: '127', feed: 'nyct%2Fgtfs' }, { id: 'R16', feed: 'nyct%2Fgtfs-nqrw' } ] };
     var MTA = 'https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/';
     var LINES = ['1','2','3','4','5','6','7','A','C','E','B','D','F','M','G','J','Z','L','N','Q','R','W','S'];
     var FAMILY = {'1':'123','2':'123','3':'123','4':'456','5':'456','6':'456','7':'7','A':'ace','C':'ace','E':'ace','B':'bdfm','D':'bdfm','F':'bdfm','M':'bdfm','G':'g','J':'jz','Z':'jz','L':'l','N':'nqrw','Q':'nqrw','R':'nqrw','W':'nqrw','S':'s','SIR':'ace'};
@@ -1282,6 +1285,22 @@
     function bullets(list){ return list.map(bullet).join(''); }
     function withBullets(text){ return esc(text).replace(/\[([A-Za-z0-9]{1,3})\]/g, function(_, r){ return bullet(r); }); }
     var SEP = ' <i>●</i> ';
+    var VERB = {are: 'is', were: 'was', have: 'has', "'re": 'is', "'ve": 'has', "'ll": 'will', 'do': 'does'};
+    function thirdPerson(t){
+      return t.replace(/\b[Ww]e\b(\s*'(?:re|ve|ll)\b|\s+(?:also|still|currently|now|just)\b)?(\s+[A-Za-z]+)?/g, function(m, aux, rest){
+        var out = 'the MTA';
+        if (aux && aux.trim().charAt(0) === "'") return out + ' ' + VERB[aux.trim()] + (rest || '');
+        if (aux) out += aux;
+        if (!rest) return out;
+        var verb = rest.trim(), low = verb.toLowerCase(), c;
+        if (VERB[low]) c = VERB[low];
+        else if (/^(will|can|could|should|would|may|might|must|had|did|shall)$/.test(low) || /(ed|ing)$/.test(low)) c = verb;
+        else if (/(s|sh|ch|x|z)$/.test(low)) c = verb + 'es';
+        else if (/[^aeiou]y$/.test(low)) c = verb.slice(0, -1) + 'ies';
+        else c = verb + 's';
+        return out + ' ' + c;
+      }).replace(/\b[Oo]ur\b/g, 'MTA').replace(/\bus\b/g, 'the MTA');
+    }
 
     // minimal protobuf reader: enough of GTFS-realtime to find arrival times at one stop
     function pb(u8){
@@ -1296,9 +1315,9 @@
       return out;
     }
     var td = new TextDecoder();
-    function parseArrivals(buf){
+    function parseArrivals(buf, stopId){
       var u8 = new Uint8Array(buf), now = Date.now() / 1000, want = {}, hits = [];
-      want[STATION.stop + 'N'] = 'N'; want[STATION.stop + 'S'] = 'S';
+      want[stopId + 'N'] = 'N'; want[stopId + 'S'] = 'S';
       pb(u8).forEach(function(fe){
         if (fe.f !== 2) return;
         pb(fe.v).forEach(function(en){
@@ -1334,7 +1353,7 @@
         if (!routes.length) return;
         if (/^Planned/i.test(type) || /^Reduced Service/i.test(type)) { routes.forEach(function(r){ planned[r] = 1; }); return; }
         var tr = ((a.header_text || {}).translation || []).filter(function(t){ return t.language === 'en'; })[0];
-        var text = (tr && tr.text || type).replace(/\s+/g, ' ').trim();
+        var text = thirdPerson((tr && tr.text || type).replace(/\s+/g, ' ').trim());
         if (text.length > 180) text = text.slice(0, 177).replace(/\s+\S*$/, '') + '…';
         routes.forEach(function(r){ bad[r] = 1; });
         live.push({type: type, routes: routes, text: text});
@@ -1348,8 +1367,8 @@
       parts.push('<b>Subway now</b> <span class="stamp">' + stamp + ' ET</span>');
       if (arrivals) {
         var byDir = ['N', 'S'].map(function(d){
-          var list = arrivals.filter(function(h){ return h.dir === d; }).slice(0, 4), routes = [], times = {};
-          list.forEach(function(h){ if (!times[h.route]) { times[h.route] = []; routes.push(h.route); } if (times[h.route].length < 3) times[h.route].push(h.mins < 1 ? 'now' : String(h.mins)); });
+          var list = arrivals.filter(function(h){ return h.dir === d; }), routes = [], times = {};
+          list.forEach(function(h){ if (!times[h.route]) { if (routes.length >= 8) return; times[h.route] = []; routes.push(h.route); } if (times[h.route].length < 2) times[h.route].push(h.mins < 1 ? 'now' : String(h.mins)); });
           if (!routes.length) return '<b>' + STATION.dirs[d] + '</b> no trains';
           return '<b>' + STATION.dirs[d] + '</b> ' + routes.map(function(r){ return bullet(r) + ' ' + times[r].join(', ') + (/\d$/.test(times[r][times[r].length - 1]) ? ' min' : ''); }).join(' ');
         });
@@ -1368,9 +1387,15 @@
       return parts.join(SEP) + SEP;
     }
     function apply(html){
+      ticker.style.setProperty('--shift', '0px');
       ticker.innerHTML = html;
-      var w = ticker.scrollWidth;
-      ticker.style.animationDuration = Math.max(24, Math.round(w / 95)) + 's';
+      var w1 = ticker.scrollWidth;                      // width of one pass of the line
+      if (reduced || !w1) return;
+      var box = ticker.parentNode.clientWidth || 1, copies = Math.max(2, Math.ceil(box * 2 / w1)), s = html;
+      for (var i = 1; i < copies; i++) s += html;      // repeat so the next pass is already queued behind this one
+      ticker.innerHTML = s;
+      ticker.style.setProperty('--shift', (-w1) + 'px');
+      ticker.style.animationDuration = Math.max(20, Math.round(w1 / 95)) + 's';
     }
     function render(){
       var html = build();
@@ -1382,9 +1407,12 @@
     ticker.addEventListener('animationiteration', function(){ if (pending) { apply(pending); pending = null; } });
 
     function loadArrivals(){
-      return fetch(MTA + STATION.feed, {cache: 'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); })
-        .then(function(buf){ arrivals = parseArrivals(buf); lastArr = Date.now(); })
-        .catch(function(){ if (!arrivals) arrivals = false; });
+      return Promise.all(STATION.stops.map(function(s){
+        return fetch(MTA + s.feed, {cache: 'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function(buf){ return parseArrivals(buf, s.id); });
+      })).then(function(lists){
+        var all = [].concat.apply([], lists); all.sort(function(a, b){ return a.mins - b.mins; });
+        arrivals = all; lastArr = Date.now();
+      }).catch(function(){ if (!arrivals) arrivals = false; });
     }
     function loadAlerts(){
       return fetch(MTA + 'camsys%2Fsubway-alerts.json', {cache: 'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.json(); })
