@@ -222,6 +222,9 @@
   .ticker-track a{color:inherit;text-decoration:none}
   .ticker-track a:hover{color:#fff}
   .ticker-track .stamp{color:#fff;opacity:.8}
+  .ticker-track .bl{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;text-align:center;font-size:22px;letter-spacing:0;margin:0 2px;vertical-align:-4px;color:#fff;text-shadow:none}
+  .ticker-track .bl.wide{width:auto;padding:0 9px;border-radius:16px;font-size:17px}
+  .bl-123{background:#EE352E}.bl-456{background:#00933C}.bl-7{background:#B933AD}.bl-ace{background:#0039A6}.bl-bdfm{background:#FF6319}.bl-g{background:#6CBE45}.bl-jz{background:#996633}.bl-l{background:#A7A9AC;color:#111}.bl-nqrw{background:#FCCC0A;color:#111}.bl-s{background:#808183}
   @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
   @media (prefers-reduced-motion:reduce){.ticker-track{animation:none;padding-left:16px}}
 </style>
@@ -1262,25 +1265,143 @@
       }
     })(0);
   }
-  // ---- ticker text from the deck ----
-  var ticker = document.getElementById('ticker');
-  function esc(t){ return String(t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
-  function renderTicker(data){
-    var items = (data && data.items || []).slice(0, 12);
-    if (!items.length) return;
-    var when = data.updated ? new Date(data.updated) : null;
-    var stamp = when && !isNaN(when) ? when.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', timeZone:'America/New_York'}) : '';
-    var line = '<b>NYC right now</b>' + (stamp ? ' <span class="stamp">' + stamp + ' ET</span>' : '') + ' <i>\u25CF</i> ' +
-      items.map(function(it){ return '<a href="' + esc(it.u) + '" rel="noopener"><b>' + esc(it.s) + '</b> ' + esc(it.t) + '</a>'; }).join(' <i>\u25CF</i> ') + ' <i>\u25CF</i> ';
-    ticker.innerHTML = line + line;
-    // scroll speed proportional to length, ~90px per second
-    var w = ticker.scrollWidth / 2; ticker.style.animationDuration = Math.max(30, Math.round(w / 90)) + 's';
-  }
-  if (ticker) {
-    fetch('./ticker.json', {cache: 'no-store'}).then(function(r){ return r.json(); }).then(renderTicker).catch(function(){
-      renderTicker({items: cards.map(function(c){ return {t: c.dataset.title, s: 'Running Local', u: c.dataset.href}; })});
-    });
-  }
+  // ---- LED ticker: live MTA subway status + next trains at our stop (no outside links) ----
+  (function subwayTicker(){
+    var ticker = document.getElementById('ticker');
+    if (!ticker || !window.fetch || !window.TextDecoder) return;
+    var STATION = { name: '116 St–Columbia', stop: '117', feed: 'nyct%2Fgtfs', dirs: { N: 'Uptown', S: 'Downtown' } };
+    var MTA = 'https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/';
+    var LINES = ['1','2','3','4','5','6','7','A','C','E','B','D','F','M','G','J','Z','L','N','Q','R','W','S'];
+    var FAMILY = {'1':'123','2':'123','3':'123','4':'456','5':'456','6':'456','7':'7','A':'ace','C':'ace','E':'ace','B':'bdfm','D':'bdfm','F':'bdfm','M':'bdfm','G':'g','J':'jz','Z':'jz','L':'l','N':'nqrw','Q':'nqrw','R':'nqrw','W':'nqrw','S':'s','SIR':'ace'};
+    var SKIP_TYPES = /^(Boarding Change|Station Notice|Extra Service|Elevator|Escalator)/i;
+    var arrivals = null, alerts = null, pending = null, lastArr = 0, lastAl = 0;
+
+    function esc(t){ return String(t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
+    function norm(r){ r = String(r || '').toUpperCase(); if (r === 'GS' || r === 'FS' || r === 'H') return 'S'; if (r === 'SI' || r === 'SIR') return 'SIR'; return r.replace(/X$/, ''); }
+    function bullet(r){ r = norm(r); var fam = FAMILY[r]; if (!fam) return esc(r); return '<span class="bl bl-' + fam + (r.length > 1 ? ' wide' : '') + '">' + esc(r) + '</span>'; }
+    function bullets(list){ return list.map(bullet).join(''); }
+    function withBullets(text){ return esc(text).replace(/\[([A-Za-z0-9]{1,3})\]/g, function(_, r){ return bullet(r); }); }
+    var SEP = ' <i>●</i> ';
+
+    // minimal protobuf reader: enough of GTFS-realtime to find arrival times at one stop
+    function pb(u8){
+      var p = 0, out = [];
+      function vi(){ var r = 0, s = 0, b; do { b = u8[p++]; r += (b & 0x7f) * Math.pow(2, s); s += 7; } while (b & 0x80); return r; }
+      while (p < u8.length) {
+        var k = vi(), f = Math.floor(k / 8), w = k & 7;
+        if (w === 0) out.push({f: f, v: vi()});
+        else if (w === 2) { var n = vi(); out.push({f: f, v: u8.subarray(p, p + n)}); p += n; }
+        else if (w === 1) p += 8; else if (w === 5) p += 4; else break;
+      }
+      return out;
+    }
+    var td = new TextDecoder();
+    function parseArrivals(buf){
+      var u8 = new Uint8Array(buf), now = Date.now() / 1000, want = {}, hits = [];
+      want[STATION.stop + 'N'] = 'N'; want[STATION.stop + 'S'] = 'S';
+      pb(u8).forEach(function(fe){
+        if (fe.f !== 2) return;
+        pb(fe.v).forEach(function(en){
+          if (en.f !== 3) return;
+          var route = '', stus = [];
+          pb(en.v).forEach(function(tu){
+            if (tu.f === 1) pb(tu.v).forEach(function(x){ if (x.f === 5) route = td.decode(x.v); });
+            else if (tu.f === 2) stus.push(tu.v);
+          });
+          stus.forEach(function(s){
+            var sid = '', t = 0;
+            pb(s).forEach(function(x){
+              if (x.f === 4) sid = td.decode(x.v);
+              else if ((x.f === 2 || x.f === 3) && !t) pb(x.v).forEach(function(y){ if (y.f === 2) t = y.v; });
+            });
+            if (want[sid] && t > now - 30) hits.push({route: route, dir: want[sid], mins: Math.max(0, Math.round((t - now) / 60))});
+          });
+        });
+      });
+      hits.sort(function(a, b){ return a.mins - b.mins; });
+      return hits;
+    }
+    function parseAlerts(json){
+      var now = Date.now() / 1000, live = [], planned = {}, bad = {};
+      (json.entity || []).forEach(function(e){
+        var a = e.alert; if (!a) return;
+        var m = a['transit_realtime.mercury_alert'] || {}, type = m.alert_type || '';
+        if (SKIP_TYPES.test(type)) return;
+        var active = (a.active_period || []).some(function(p){ return (!p.start || p.start <= now) && (!p.end || p.end >= now); });
+        if (!active) return;
+        var routes = [];
+        (a.informed_entity || []).forEach(function(x){ var r = norm(x.route_id); if (r && FAMILY[r] && routes.indexOf(r) < 0) routes.push(r); });
+        if (!routes.length) return;
+        if (/^Planned/i.test(type) || /^Reduced Service/i.test(type)) { routes.forEach(function(r){ planned[r] = 1; }); return; }
+        var tr = ((a.header_text || {}).translation || []).filter(function(t){ return t.language === 'en'; })[0];
+        var text = (tr && tr.text || type).replace(/\s+/g, ' ').trim();
+        if (text.length > 180) text = text.slice(0, 177).replace(/\s+\S*$/, '') + '…';
+        routes.forEach(function(r){ bad[r] = 1; });
+        live.push({type: type, routes: routes, text: text});
+      });
+      var good = LINES.filter(function(r){ return !bad[r] && !planned[r]; });
+      return {live: live.slice(0, 8), planned: LINES.filter(function(r){ return planned[r] && !bad[r]; }), good: good, stamp: json.header && json.header.timestamp};
+    }
+
+    function build(){
+      var parts = [], when = new Date(), stamp = when.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York'});
+      parts.push('<b>Subway now</b> <span class="stamp">' + stamp + ' ET</span>');
+      if (arrivals) {
+        var byDir = ['N', 'S'].map(function(d){
+          var list = arrivals.filter(function(h){ return h.dir === d; }).slice(0, 4), routes = [], times = {};
+          list.forEach(function(h){ if (!times[h.route]) { times[h.route] = []; routes.push(h.route); } if (times[h.route].length < 3) times[h.route].push(h.mins < 1 ? 'now' : String(h.mins)); });
+          if (!routes.length) return '<b>' + STATION.dirs[d] + '</b> no trains';
+          return '<b>' + STATION.dirs[d] + '</b> ' + routes.map(function(r){ return bullet(r) + ' ' + times[r].join(', ') + (/\d$/.test(times[r][times[r].length - 1]) ? ' min' : ''); }).join(' ');
+        });
+        parts.push('<b>Next at ' + esc(STATION.name) + ':</b> ' + byDir.join(' · '));
+      } else if (arrivals === false) {
+        parts.push('<b>Next at ' + esc(STATION.name) + ':</b> feed unavailable');
+      }
+      if (alerts) {
+        alerts.live.forEach(function(al){ parts.push('<b>' + esc(al.type) + '</b> ' + (/\[[A-Za-z0-9]{1,3}\]/.test(al.text) ? '' : bullets(al.routes) + ' ') + withBullets(al.text)); });
+        if (alerts.planned.length) parts.push('<b>Planned work</b> ' + bullets(alerts.planned));
+        if (alerts.good.length) parts.push('<b>Good service</b> ' + bullets(alerts.good));
+      } else if (alerts === false) {
+        parts.push('<b>Service status</b> MTA feed unavailable');
+      }
+      if (parts.length === 1) parts.push('<b>MTA feeds unavailable</b> back in a minute');
+      return parts.join(SEP) + SEP;
+    }
+    function apply(html){
+      ticker.innerHTML = html;
+      var w = ticker.scrollWidth;
+      ticker.style.animationDuration = Math.max(24, Math.round(w / 95)) + 's';
+    }
+    function render(){
+      var html = build();
+      if (reduced || !ticker.innerHTML) {
+        if (!reduced) { ticker.style.animation = 'none'; void ticker.offsetWidth; ticker.style.animation = ''; }
+        apply(html);
+      } else pending = html;   // swap while the track is off-screen, at the start of the next pass
+    }
+    ticker.addEventListener('animationiteration', function(){ if (pending) { apply(pending); pending = null; } });
+
+    function loadArrivals(){
+      return fetch(MTA + STATION.feed, {cache: 'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); })
+        .then(function(buf){ arrivals = parseArrivals(buf); lastArr = Date.now(); })
+        .catch(function(){ if (!arrivals) arrivals = false; });
+    }
+    function loadAlerts(){
+      return fetch(MTA + 'camsys%2Fsubway-alerts.json', {cache: 'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.json(); })
+        .then(function(j){ alerts = parseAlerts(j); lastAl = Date.now(); })
+        .catch(function(){ if (!alerts) alerts = false; });
+    }
+    function tick(){
+      if (document.hidden) return;
+      var jobs = [];
+      if (Date.now() - lastArr > 28000) jobs.push(loadArrivals());
+      if (Date.now() - lastAl > 290000) jobs.push(loadAlerts());
+      if (jobs.length) Promise.all(jobs).then(render);
+    }
+    tick();
+    setInterval(tick, 30000);
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) tick(); });
+  })();
 
   // ---- trains on the map: for now, ambient dots riding real route geometry; the live feed will drive these later ----
   (function trains(){
