@@ -1210,9 +1210,7 @@
     });
     c.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
     c.querySelector('video').addEventListener('ended', function(){ if (order[0] === i && soundOn) advance(); });
-    c.addEventListener('mouseenter', function(){
-      if (order[0] !== i && window.matchMedia('(hover:hover)').matches) { bringToFront(i); hold(); }
-    });
+    // hovering a back card only highlights it (CSS); it takes a click to bring it forward
   });
 
   // pause everything while the hero is off-screen
