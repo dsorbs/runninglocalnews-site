@@ -1686,8 +1686,7 @@
   var list = document.getElementById('vote'), roundId = null, mine = null, revealed = false;
   function esc(t){ return String(t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
   function renderRound(r){
-    roundId = r.id;
-    try { mine = localStorage.getItem('rl_vote:' + r.id); } catch (e) {}
+    if (roundId !== r.id) { roundId = r.id; if (me && me.round && me.round !== r.id) mine = null; }
     var total = 0; r.leads.forEach(function(l){ total += l.votes || 0; });
     list.innerHTML = r.leads.map(function(l, i){
       var pct = total ? Math.round((l.votes || 0) / total * 100) : 0;
@@ -1719,7 +1718,7 @@
         if (!me.member) { openModal('That account isn\'t a member yet', 'Your Patreon login worked, but it isn\'t an active Running Local membership. Join from $5 a month; the first week is free.'); return; }
         fetch(API + '/vote', {method: 'POST', headers: headers(true), body: JSON.stringify({lead: b.dataset.id})}).then(function(r){ return r.json().then(function(j){ return {s: r.status, j: j}; }); })
           .then(function(x){
-            if (x.s === 200) { try { localStorage.setItem('rl_vote:' + roundId, x.j.mine); } catch (e) {} mine = x.j.mine; applyCounts(x.j.leads, x.j.mine); nudge('vote-nudge', 'Counted. You can change your vote while the board is open.'); setTimeout(load, 30000); }
+            if (x.s === 200) { mine = x.j.mine; applyCounts(x.j.leads, mine); nudge('vote-nudge', 'Counted. You can change your vote while the board is open.'); setTimeout(load, 30000); }
             else if (x.s === 409) nudge('vote-nudge', 'This board is closed.');
             else if (x.s === 401) { me = null; renderMe(); nudge('vote-nudge', 'Your login expired. Log in with Patreon again.'); }
             else nudge('vote-nudge', 'That didn\'t go through. Try again in a minute.');
@@ -1734,7 +1733,10 @@
   // first paint from the static markup, then the live board
   renderRound({id: 'static', closes: '', open: true, leads: Array.prototype.map.call(list.querySelectorAll('.lead'), function(b){ return {id: b.dataset.id, text: b.querySelector('.q').textContent, votes: +b.dataset.n}; })});
   load();
-  if (token && !MOCK) fetch(API + '/me', {headers: headers()}).then(function(r){ return r.json(); }).then(function(m){ me = m; renderMe(); }).catch(function(){});
+  if (token && !MOCK) fetch(API + '/me', {headers: headers()}).then(function(r){ return r.json(); }).then(function(m){
+    me = m; mine = (m.loggedIn && m.vote) || null; renderMe();
+    Array.prototype.forEach.call(list.querySelectorAll('.lead'), function(b){ b.classList.toggle('mine', mine === b.dataset.id); });
+  }).catch(function(){});
 
   // ---- tips ----
   document.getElementById('tipform').addEventListener('submit', function(e){
