@@ -328,6 +328,7 @@
     <a href="/" aria-label="Running Local News home"><img class="logo" src="./logo-horizontal.svg" alt="Running Local"></a>
     <nav aria-label="Main">
       <a href="#stories">Stories</a>
+      <a href="/a/">Articles</a>
       <a href="#members">Members</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -1080,7 +1081,7 @@
           <span class="micro">Running Local · member card · tier 1</span>
           <span class="name">Correspondent</span>
           <span class="price">$5<span>/mo</span></span>
-          <ul><li>Behind-the-scenes content</li><li>Live chat with reporters</li><li>Updates on the stories we're working on</li><li>Monthly newsroom update</li><li>First week free</li></ul>
+          <ul><li>Full companion articles to our reporting</li><li>Behind-the-scenes content</li><li>Live chat with reporters</li><li>Updates on the stories we're working on</li><li>Monthly newsroom update</li><li>First week free</li></ul>
           <span class="stripe"></span>
         </a>
         <a class="fare k" href="https://www.patreon.com/c/RunningLocal/membership" rel="noopener">
@@ -1686,8 +1687,7 @@
   var list = document.getElementById('vote'), roundId = null, mine = null, revealed = false;
   function esc(t){ return String(t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
   function renderRound(r){
-    roundId = r.id;
-    try { mine = localStorage.getItem('rl_vote:' + r.id); } catch (e) {}
+    if (roundId !== r.id) { roundId = r.id; if (me && me.round && me.round !== r.id) mine = null; }
     var total = 0; r.leads.forEach(function(l){ total += l.votes || 0; });
     list.innerHTML = r.leads.map(function(l, i){
       var pct = total ? Math.round((l.votes || 0) / total * 100) : 0;
@@ -1701,6 +1701,16 @@
     wireLeads();
     if (revealed) sec.classList.add('is-in');
   }
+  function applyCounts(leads, myLead){
+    var total = 0; leads.forEach(function(l){ total += l.votes || 0; });
+    leads.forEach(function(l){
+      var b = list.querySelector('.lead[data-id="' + l.id + '"]'); if (!b) return;
+      b.dataset.n = l.votes || 0; b.querySelector('.led').textContent = l.votes || 0;
+      b.querySelector('.bar b').style.setProperty('--p', (total ? Math.round((l.votes || 0) / total * 100) : 0) + '%');
+      b.classList.toggle('mine', myLead === l.id);
+    });
+    document.getElementById('vote-total').textContent = total;
+  }
   function wireLeads(){
     Array.prototype.forEach.call(list.querySelectorAll('.lead'), function(b){
       b.addEventListener('click', function(){
@@ -1709,7 +1719,7 @@
         if (!me.member) { openModal('That account isn\'t a member yet', 'Your Patreon login worked, but it isn\'t an active Running Local membership. Join from $5 a month; the first week is free.'); return; }
         fetch(API + '/vote', {method: 'POST', headers: headers(true), body: JSON.stringify({lead: b.dataset.id})}).then(function(r){ return r.json().then(function(j){ return {s: r.status, j: j}; }); })
           .then(function(x){
-            if (x.s === 200) { try { localStorage.setItem('rl_vote:' + roundId, x.j.mine); } catch (e) {} load(); nudge('vote-nudge', 'Counted. You can change your vote while the board is open.'); }
+            if (x.s === 200) { mine = x.j.mine; applyCounts(x.j.leads, mine); nudge('vote-nudge', 'Counted. You can change your vote while the board is open.'); setTimeout(load, 30000); }
             else if (x.s === 409) nudge('vote-nudge', 'This board is closed.');
             else if (x.s === 401) { me = null; renderMe(); nudge('vote-nudge', 'Your login expired. Log in with Patreon again.'); }
             else nudge('vote-nudge', 'That didn\'t go through. Try again in a minute.');
@@ -1724,7 +1734,10 @@
   // first paint from the static markup, then the live board
   renderRound({id: 'static', closes: '', open: true, leads: Array.prototype.map.call(list.querySelectorAll('.lead'), function(b){ return {id: b.dataset.id, text: b.querySelector('.q').textContent, votes: +b.dataset.n}; })});
   load();
-  if (token && !MOCK) fetch(API + '/me', {headers: headers()}).then(function(r){ return r.json(); }).then(function(m){ me = m; renderMe(); }).catch(function(){});
+  if (token && !MOCK) fetch(API + '/me', {headers: headers()}).then(function(r){ return r.json(); }).then(function(m){
+    me = m; mine = (m.loggedIn && m.vote) || null; renderMe();
+    Array.prototype.forEach.call(list.querySelectorAll('.lead'), function(b){ b.classList.toggle('mine', mine === b.dataset.id); });
+  }).catch(function(){});
 
   // ---- tips ----
   document.getElementById('tipform').addEventListener('submit', function(e){

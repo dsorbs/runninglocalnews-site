@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Companion articles | Running Local News</title>
+<meta name="description" content="The reporting behind Running Local's reels, in full. Members read every companion article.">
+<meta property="og:title" content="Companion articles | Running Local News">
+<meta property="og:description" content="The reporting behind our reels, in full.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://runninglocalnews.com/a/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(/anton-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/inter-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(/inter-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(/inter-latin-700-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:800;font-display:swap;src:url(/inter-latin-800-normal.woff2) format('woff2')}
+  :root{--yellow:#FCCC0A;--black:#000;--white:#fff;--red:#EE352E;--paper:#F4F1EA;--display:'Anton',Impact,'Arial Narrow',sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--pad:clamp(16px,4vw,48px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);color:var(--black);background:var(--paper);line-height:1.5;font-size:17px;min-height:100vh;display:flex;flex-direction:column}
+  a{color:inherit}
+  img,svg{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad);width:100%}
+  header.sign{background:var(--yellow)}
+  header.sign .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+  header.sign .logo{height:44px;width:auto}
+  header.sign nav{display:flex;align-items:center;gap:22px;font-weight:700;font-size:15px}
+  header.sign nav a{text-decoration:none}
+  header.sign nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  header.sign nav a.member{background:var(--black);color:var(--yellow);padding:10px 14px;border:3px solid var(--black);box-shadow:3px 3px 0 var(--red);margin-left:6px;white-space:nowrap}
+  header.sign nav a.member:hover{text-decoration:none;background:var(--red);color:#fff}
+  header.sign nav a.member .s{display:none}
+  @media (max-width:640px){header.sign nav{gap:12px;font-size:14px} header.sign nav a.member{padding:8px 10px;margin-left:0} header.sign nav a.hide-m{display:none} header.sign nav a.member .l{display:none} header.sign nav a.member .s{display:inline}}
+  main{flex:1}
+  main .wrap{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(56px,8vw,100px)}
+  .kicker{display:inline-block;background:var(--black);color:var(--yellow);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;margin-bottom:20px}
+  h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(40px,6.5vw,84px);line-height:1.05}
+  h1 .hl{background:linear-gradient(transparent 6%,var(--yellow) 6%,var(--yellow) 96%,transparent 96%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .1em}
+  .lede{font-size:clamp(18px,2vw,22px);font-weight:500;max-width:46ch;margin-top:16px;color:#222}
+  .lede a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:40px}
+  .card{display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:20px 20px 18px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #000}
+  .card .seg{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .card h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:28px;line-height:1.06}
+  .card p{font-size:15.5px;color:#333}
+  .card .foot{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-top:2px solid #000;padding-top:10px;margin-top:6px}
+  .card .foot .lock{background:var(--black);color:var(--yellow);padding:4px 8px}
+  .empty{margin-top:40px;font-size:18px;color:#444}
+  footer{background:var(--black);color:var(--white)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px;font-size:14px}
+  footer a{text-decoration:none;font-weight:700}
+  footer a:hover{text-decoration:underline;text-underline-offset:4px}
+  footer .links{display:flex;flex-wrap:wrap;gap:18px}
+  footer .copy{color:#9aa0a8}
+</style>
+</head>
+<body>
+<header class="sign">
+  <div class="wrap">
+    <a href="/" aria-label="Running Local News home"><img class="logo" src="/logo-horizontal.svg" alt="Running Local"></a>
+    <nav aria-label="Main">
+      <a class="hide-m" href="/#stories">Stories</a>
+      <a href="/a/">Articles</a>
+      <a href="/#members">Members</a>
+      <a class="hide-m" href="/#contact">Contact</a>
+      <a class="member" href="https://www.patreon.com/c/RunningLocal/membership" rel="noopener"><span class="l">Become a member</span><span class="s">Join</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="kicker">Companion articles</div>
+    <h1><span class="hl">The reporting behind the reels</span></h1>
+    <p class="lede">Our reels run a minute or two. These are the documents, numbers and interviews that didn't fit. The opening of each article is free to read; <a href="https://www.patreon.com/c/RunningLocal/membership" rel="noopener">members</a> read the whole thing.</p>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p class="empty" id="empty" hidden>No articles yet. The first one is coming soon.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links"><a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">Instagram</a><a href="https://www.patreon.com/c/RunningLocal/membership" rel="noopener">Patreon</a><a href="/#contact">Send a tip</a></div>
+    <div class="copy">© 2026 Running Local News · New York, NY</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var API = 'https://rln-tips.djs2303-bda.workers.dev';
+  var grid = document.getElementById('grid'), empty = document.getElementById('empty');
+  function fmt(d){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (!m) return ''; var dt = new Date(Date.UTC(+m[1], +m[2]-1, +m[3], 12)); return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  fetch(API + '/articles', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(j){
+    var list = (j && j.articles) || [];
+    if (!list.length) { empty.hidden = false; return; }
+    list.forEach(function(a){
+      var c = el('a', 'card'); c.href = '/a/' + encodeURIComponent(a.slug) + '/';
+      c.appendChild(el('span', 'seg', a.segment || 'Companion article'));
+      c.appendChild(el('h2', null, a.title));
+      c.appendChild(el('p', null, a.dek || ''));
+      var f = el('div', 'foot'); f.appendChild(el('span', null, fmt(a.published_at))); f.appendChild(el('span', 'lock', 'Members')); c.appendChild(f);
+      grid.appendChild(c);
+    });
+  }).catch(function(){ empty.textContent = "Couldn't load the article list. Try again in a minute."; empty.hidden = false; });
+})();
+</script>
+</body>
+</html>
