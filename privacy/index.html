@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Running Local News</title>
+<meta name="description" content="How Running Local News handles your data: what we collect, what we never store, and how to reach us.">
+<meta property="og:title" content="Privacy | Running Local News">
+<meta property="og:description" content="How Running Local News handles your data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://runninglocalnews.com/privacy/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>window.rlq=window.rlq||[];window.rlTrack=window.rlTrack||function(){rlq.push([].slice.call(arguments))};</script>
+<script defer src="/rl.js"></script>
+<link rel="preload" href="/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(/anton-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/inter-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(/inter-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(/inter-latin-700-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:800;font-display:swap;src:url(/inter-latin-800-normal.woff2) format('woff2')}
+  :root{--yellow:#FCCC0A;--black:#000;--white:#fff;--red:#EE352E;--paper:#F4F1EA;--display:'Anton',Impact,'Arial Narrow',sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--pad:clamp(16px,4vw,48px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);color:var(--black);background:var(--paper);line-height:1.5;font-size:17px;min-height:100vh;display:flex;flex-direction:column}
+  a{color:inherit}
+  img,svg{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad);width:100%}
+  header.sign{background:var(--yellow)}
+  header.sign .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+  header.sign .logo{height:44px;width:auto}
+  header.sign nav{display:flex;align-items:center;gap:22px;font-weight:700;font-size:15px}
+  header.sign nav a{text-decoration:none}
+  header.sign nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  header.sign nav a.member{background:var(--black);color:var(--yellow);padding:10px 14px;border:3px solid var(--black);box-shadow:3px 3px 0 var(--red);margin-left:6px;white-space:nowrap}
+  header.sign nav a.member:hover{text-decoration:none;background:var(--red);color:#fff}
+  header.sign nav a.member .s{display:none}
+  @media (max-width:640px){header.sign nav{gap:12px;font-size:14px} header.sign nav a.member{padding:8px 10px;margin-left:0} header.sign nav a.hide-m{display:none} header.sign nav a.member .l{display:none} header.sign nav a.member .s{display:inline}}
+  main{flex:1}
+  main .wrap{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(56px,8vw,100px)}
+  .kicker{display:inline-block;background:var(--black);color:var(--yellow);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;margin-bottom:20px}
+  h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(40px,6.5vw,84px);line-height:1.05}
+  h1 .hl{background:linear-gradient(transparent 6%,var(--yellow) 6%,var(--yellow) 96%,transparent 96%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .1em}
+  .lede{font-size:clamp(18px,2vw,22px);font-weight:500;max-width:46ch;margin-top:16px;color:#222}
+  .lede a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:40px}
+  .card{display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:20px 20px 18px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #000}
+  .card .seg{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .card h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:28px;line-height:1.06}
+  .card p{font-size:15.5px;color:#333}
+  .card .foot{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-top:2px solid #000;padding-top:10px;margin-top:6px}
+  .card .foot .lock{background:var(--black);color:var(--yellow);padding:4px 8px}
+  .empty{margin-top:40px;font-size:18px;color:#444}
+  footer{background:var(--black);color:var(--white)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px;font-size:14px}
+  footer a{text-decoration:none;font-weight:700}
+  footer a:hover{text-decoration:underline;text-underline-offset:4px}
+  footer .links{display:flex;flex-wrap:wrap;gap:18px}
+  footer .copy{color:#9aa0a8}
+  .policy{max-width:68ch;margin-top:34px}
+  .policy h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(24px,3vw,30px);line-height:1.1;margin:34px 0 10px}
+  .policy p{font-size:17px;line-height:1.6;margin:0 0 14px;color:#1a1a1a}
+  .policy a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
+</style>
+</head>
+<body>
+<header class="sign">
+  <div class="wrap">
+    <a href="/" aria-label="Running Local News home"><img class="logo" src="/logo-horizontal.svg" alt="Running Local"></a>
+    <nav aria-label="Main">
+      <a href="/a/">Articles</a>
+      <a href="/members/">Members</a>
+      <a class="hide-m" href="/#contact">Contact</a>
+      <a class="member" href="/members/#join"><span class="l">Become a member</span><span class="s">Join</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="kicker">Privacy</div>
+    <h1><span class="hl">How we handle your data</span></h1>
+    <p class="lede">We're a newsroom, and people trust us with tips. So we collect as little as we can, and we never sell or share it for advertising. Last updated December 15, 2026.</p>
+    <div class="policy">
+      <h2>When you visit the site</h2>
+      <p>We count visits with our own analytics, which run on our own server. For each page you open we record the page, the time, the site that sent you (for example, Instagram), your rough location (city and country, from your internet connection), whether you're on a phone or a computer, what you click on our pages, how far you scroll, which of our videos you play, and how long the page was open.</p>
+      <p><b>We never store your IP address.</b> We scramble it with a random key that changes every day and is then thrown away. That lets us count how many different people visit each day, but no one, including us, can turn the scrambled value back into an IP address or follow it from one day to the next.</p>
+      <p>Your browser also keeps a random ID that our analytics use to count returning visitors. It isn't connected to your name, email or IP address, and you can delete it by clearing this site's data in your browser.</p>
+      <p>We keep this analytics data for about a year (400 days), then delete it.</p>
+
+      <h2>Microsoft Clarity</h2>
+      <p>On our homepage and article pages, we also use Microsoft Clarity to see how people use the site: heatmaps of where people click and scroll, and recordings of how pages are used. Clarity hides what you type into forms and other sensitive text, and we've hidden the address box on our homepage from it entirely. Clarity isn't used on our Members page. Microsoft keeps recordings for up to 30 days. Microsoft's own use of this data is covered by the <a href="https://www.microsoft.com/privacy/privacystatement" rel="noopener">Microsoft Privacy Statement</a>.</p>
+
+      <h2>If your browser asks not to be tracked</h2>
+      <p>If your browser sends Global Privacy Control or Do Not Track, we don't load Clarity and don't give your browser an ID. We still count the page view, without anything that could tell your visits apart.</p>
+
+      <h2>The address box on the homepage</h2>
+      <p>When you look up an address, your browser asks the City's public data services (and JustFix's Who Owns What, for landlord records) directly. The address stays in your browser: it isn't sent to us, our analytics only note which borough it was in, and Clarity doesn't record it.</p>
+
+      <h2>Members</h2>
+      <p>If you join, we keep your name, email address, plan and membership status so you can log in and read members-only articles. Payments are handled by <a href="https://stripe.com/privacy" rel="noopener">Stripe</a>; we never see or store your card number. Login links are sent by email through Resend. If you connect Discord, we keep your Discord user ID and name so we can give you the members' role in our server.</p>
+
+      <h2>Tips</h2>
+      <p>Tips you send through the site are kept for our reporters only. If you're a source and worried about being identified, email <a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a> and ask us for a more private way to talk before you send anything sensitive.</p>
+
+      <h2>What we don't do</h2>
+      <p>We don't sell personal information. We don't run advertising trackers or share your data with advertisers. This site isn't meant for children.</p>
+
+      <h2>Questions, or want your data deleted?</h2>
+      <p>Email <a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a>. Running Local News LLC, New York, NY.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links"><a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">Instagram</a><a href="/members/">Members</a><a href="/#contact">Send a tip</a><a href="/privacy/">Privacy</a></div>
+    <div class="copy">© 2026 Running Local News · New York, NY</div>
+  </div>
+</footer>
+</body>
+</html>

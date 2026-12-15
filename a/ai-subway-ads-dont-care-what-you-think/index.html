@@ -12,6 +12,13 @@
 <meta property="og:image" content="https://runninglocalnews.com/media/subway-ai.poster.jpg">
 <link rel="canonical" href="https://runninglocalnews.com/a/ai-subway-ads-dont-care-what-you-think/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>window.rlq=window.rlq||[];window.rlTrack=window.rlTrack||function(){rlq.push([].slice.call(arguments))};</script>
+<script defer src="/rl.js"></script>
+<script>
+(function(c,l,a,r,i,t,y){if(navigator.globalPrivacyControl===true||navigator.doNotTrack==="1")return;
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ztne7ownfg");
+</script>
 <link rel="preload" href="/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(/anton-latin-400-normal.woff2) format('woff2')}
@@ -115,7 +122,7 @@
         <div class="who" id="who" hidden></div>
         <div class="prose teaser" id="teaser"><p>Look up from your phone on the 1 train and try to find an ad for something you would buy. You cannot. Instead, realize the car you’ve ridden in for years is now an odd combination of vandalized and alien. Vandalized, in that the familiar dingy, lurching, idly watchful experience has been papered over by a deeper feeling of dread. Alien, in that the messages projected onto you are almost incoherent, advertising a single gibberish word as the solution to problems you neither have nor understand.</p>
 <p>Advertisements are tendrils of capital. They creep out from under an office in Midtown, a startup in SoHo or a small business in Queens and flower in public spaces: billboards over the West Side Highway, screens in Times Square, the walls of the subway. They seek out different niches and produce wildly different flowers, aimed at different pockets of different people. Want a hat? Bet you'd like insurance! How about some beautiful clear skin?</p></div>
-        <div class="gate" id="gate">
+        <div class="gate" id="gate" data-section="gate">
           <div class="m-label"><i></i>Members only</div>
           <h4 id="gate-title">The rest of this story is for members</h4>
           <p id="gate-copy">Running Local is paid for by the people who watch it. Members get every companion article, the members' chat with our reporters, and a vote on what we investigate next.</p>
@@ -132,7 +139,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="links"><a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">Instagram</a><a href="/members/">Members</a><a href="/#contact">Send a tip</a></div>
+    <div class="links"><a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">Instagram</a><a href="/members/">Members</a><a href="/#contact">Send a tip</a><a href="/privacy/">Privacy</a></div>
     <div class="copy">© 2026 Running Local News · New York, NY</div>
   </div>
 </footer>
@@ -150,8 +157,8 @@
   } catch (e) {}
   function loginUrl(){ return '/members/?back=' + encodeURIComponent(location.pathname) + '#login'; }
   Array.prototype.forEach.call(document.querySelectorAll('a[data-login]'), function(x){ x.href = loginUrl(); });
-  function showGate(t, c){ if (t) gTitle.textContent = t; if (c) gCopy.textContent = c; gate.hidden = false; story.classList.add('locked'); }
-  function unlock(html){ body.innerHTML = html; body.hidden = false; gate.hidden = true; story.classList.remove('locked'); }
+  function showGate(t, c){ rlTrack('gate_shown'); if (t) gTitle.textContent = t; if (c) gCopy.textContent = c; gate.hidden = false; story.classList.add('locked'); }
+  function unlock(html){ rlTrack('article_unlocked'); body.innerHTML = html; body.hidden = false; gate.hidden = true; story.classList.remove('locked'); }
   function renderWho(me){
     if (!me) { who.hidden = true; return; }
     who.innerHTML = 'Logged in as <b></b> · ' + (me.tier || 'not an active member') + ' · <a href="#" id="logout">Log out</a>';

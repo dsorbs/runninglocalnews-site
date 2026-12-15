@@ -10,6 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://runninglocalnews.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>window.rlq=window.rlq||[];window.rlTrack=window.rlTrack||function(){rlq.push([].slice.call(arguments))};</script>
+<script defer src="/rl.js"></script>
+<script>
+(function(c,l,a,r,i,t,y){if(navigator.globalPrivacyControl===true||navigator.doNotTrack==="1")return;
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ztne7ownfg");
+</script>
 <style>
   @font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(/anton-latin-400-normal.woff2) format('woff2')}
   @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/inter-latin-400-normal.woff2) format('woff2')}
@@ -321,6 +328,8 @@
   .bottom{padding-top:22px;padding-bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:#aaa}
   .bottom .mark{display:flex;align-items:center;gap:12px;color:var(--white);font-weight:700}
   .bottom .mark svg{width:36px;height:36px}
+  .bottom .disclose{flex-basis:100%;margin:0;font-size:13px;color:#888}
+  .bottom a{color:#ccc}
 
 
 
@@ -392,7 +401,7 @@
     </div>
   </section>
 
-  <section class="rls-sec" id="edition" aria-labelledby="rls-title">
+  <section class="rls-sec" id="edition" aria-labelledby="rls-title" data-rl-private="strip" data-clarity-mask="true">
     <div class="wrap">
       <div class="rls" id="rls">
         <div class="rls-k" aria-hidden="true"><img src="/media/newsstand-strip.png" alt="" width="790" height="447" decoding="async"></div>
@@ -444,7 +453,8 @@
       <svg viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="500" fill="#FCCC0A"/><line x1="0" y1="500" x2="1000" y2="500" stroke="#000" stroke-width="50"/><circle cx="220" cy="500" r="102" fill="#FCCC0A"/><circle cx="220" cy="500" r="80" fill="#000"/><circle cx="500" cy="500" r="102" fill="#FCCC0A"/><circle cx="500" cy="500" r="70.4" fill="#EE352E" stroke="#000" stroke-width="19.2"/><circle cx="780" cy="500" r="102" fill="#FCCC0A"/><circle cx="780" cy="500" r="80" fill="#000"/></svg>
       Running Local News
     </div>
-    <div>© 2026 Running Local News · New York, NY</div>
+    <div>© 2026 Running Local News · New York, NY · <a href="/privacy/">Privacy</a></div>
+    <p class="disclose">We use our own analytics and Microsoft Clarity to see how people use this site, so we can make it better. <a href="/privacy/">How we handle your data</a>.</p>
   </div>
 </footer>
 
@@ -2108,16 +2118,16 @@
       '<form class="rls-form" role="search" autocomplete="off"><label class="vh" for="rls-q">Your address</label>' +
         '<div class="rls-field"><input id="rls-q" class="rls-in" type="text" placeholder="' + (window.matchMedia("(max-width:480px)").matches ? "Your address" : "Your address, like 306 East 116th Street") + '" aria-autocomplete="list" aria-controls="rls-sugg">' +
         '<ul class="rls-sugg" id="rls-sugg" role="listbox" hidden></ul></div>' +
-        '<button type="submit" class="rls-go">Find it →</button></form>' +
+        '<button type="submit" class="rls-go" data-track="strip: find it">Find it →</button></form>' +
       (msg ? '<p class="rls-note err" role="alert">' + esc(msg) + '</p>' : '<p class="rls-note">We read the City’s public records for your address and print the biggest story here. Your address stays in this browser.</p>') +
-      (saved && saved.place ? '<p class="rls-foot"><button type="button" class="rls-link" id="rls-back">Back to ' + esc(addrLine(saved.place)) + '</button></p>' : '');
+      (saved && saved.place ? '<p class="rls-foot"><button type="button" class="rls-link" id="rls-back" data-track="strip: back to saved address">Back to ' + esc(addrLine(saved.place)) + '</button></p>' : '');
     wireAsk(function (place) { go(place); });
     fitHed();
-    if (saved && saved.place) document.getElementById("rls-back").onclick = function () { go(saved.place); };
+    if (saved && saved.place) document.getElementById("rls-back").onclick = function () { rlTrack("strip_back"); go(saved.place); };
   }
   function wireAsk(pick) {
     var input = document.getElementById("rls-q"), list = document.getElementById("rls-sugg"), form = main.querySelector("form"), items = [], idx = -1, timer;
-    function draw() { list.hidden = !items.length; list.innerHTML = items.map(function (it, i) { return '<li role="option" aria-selected="' + (i === idx) + '" data-i="' + i + '">' + esc(it.label) + '</li>'; }).join(""); }
+    function draw() { list.hidden = !items.length; list.innerHTML = items.map(function (it, i) { return '<li role="option" aria-selected="' + (i === idx) + '" data-i="' + i + '" data-track="strip: picked a suggestion">' + esc(it.label) + '</li>'; }).join(""); }
     function choose(it) { items = []; idx = -1; draw(); input.value = it.label; pick(it); }
     input.addEventListener("input", function () {
       clearTimeout(timer); var t = input.value.trim();
@@ -2150,7 +2160,7 @@
     main.innerHTML = eye("", "", addrLine(place)) +
       '<h2 class="rls-hed" id="rls-title">' + (f.hedHtml || esc(f.hed)) + '</h2>' +
       (dek ? '<p class="rls-dek">' + esc(dek) + '</p>' : '') +
-      '<p class="rls-foot">' + (f.src ? '<span>Source: ' + esc(plainText(f.src).split(". ")[0].replace(/\.$/, "")) + '</span>' : '') + '<button type="button" class="rls-link" id="rls-change">Change address</button></p>';
+      '<p class="rls-foot">' + (f.src ? '<span>Source: ' + esc(plainText(f.src).split(". ")[0].replace(/\.$/, "")) + '</span>' : '') + '<button type="button" class="rls-link" id="rls-change" data-track="strip: change address">Change address</button></p>';
     document.getElementById("rls-change").onclick = function () { viewAsk(); setTimeout(function () { var i = document.getElementById("rls-q"); if (i) i.focus(); }, 0); };
     fitHed();
   }
@@ -2169,7 +2179,7 @@
   function viewQuiet(E) {
     main.innerHTML = eye("", "", addrLine(E.place)) + '<h2 class="rls-hed" id="rls-title">Nothing stands out on your block today</h2>' +
       '<p class="rls-dek">Nothing in the City’s records for your building, your block or the streets around it rises to a headline right now. We check again every day.</p>' +
-      '<p class="rls-foot"><button type="button" class="rls-link" id="rls-change">Change address</button></p>';
+      '<p class="rls-foot"><button type="button" class="rls-link" id="rls-change" data-track="strip: change address">Change address</button></p>';
     document.getElementById("rls-change").onclick = function () { viewAsk(); };
     fitHed();
   }
@@ -2192,6 +2202,7 @@
   }
 
   async function go(place) {
+    rlTrack("strip_search", ["", "Manhattan", "Bronx", "Brooklyn", "Queens", "Staten Island"][+String(place.bbl || "")[0]] || "");   // borough only, never the address
     viewPress(place);
     var done = 0, qi = 1, bar = main.querySelector(".rls-bar"), fill = bar.querySelector("i"), quip = main.querySelector(".rls-quip");
     var qt = setInterval(function () { quip.textContent = QUIPS[qi++ % QUIPS.length]; }, 1400);
@@ -2203,9 +2214,9 @@
       E.lines = lines.slice(); E.last = same ? prev.lastVisit : null; E.prevLeads = (same && prev.leads) || {};
       save({place: place, lines: E.lines, lastVisit: new Date().toISOString(), nta: E.nta, leads: E.prevLeads});
       var f = lead(E);
-      if (f) viewStory(f, E); else viewQuiet(E);
+      if (f) { rlTrack("strip_result", f.sec + " / " + String(f.kick || "").split("·").pop().trim()); viewStory(f, E); } else { rlTrack("strip_quiet"); viewQuiet(E); }
     } catch (e) {
-      clearInterval(qt); console.error(e);
+      clearInterval(qt); console.error(e); rlTrack("strip_error");
       viewAsk("The City’s servers, like your radiator, are briefly unresponsive. Try again in a minute.");
     }
   }
@@ -2214,9 +2225,9 @@
   viewAsk();   // always open on the empty address prompt; a returning reader gets a "Back to <address>" link
 })();
 </script>
-<div class="subpop" id="subpop" hidden>
+<div class="subpop" id="subpop" data-section="popup" hidden>
   <div class="subpop-card" role="dialog" aria-modal="true" aria-labelledby="subpop-title" tabindex="-1">
-    <button type="button" class="subpop-x" aria-label="Close" data-close>&times;</button>
+    <button type="button" class="subpop-x" aria-label="Close" data-close="x">&times;</button>
     <p class="subpop-kick">Membership</p>
     <h2 id="subpop-title">Help Us Break the News</h2>
     <p class="subpop-lede">Running Local is paid for by the people who watch it, not by ads. Members get:</p>
@@ -2228,10 +2239,10 @@
     </ul>
     <p class="subpop-price"><b>$8 a month</b> or $80 a year. Your first 7 days are free, and you can cancel any time.</p>
     <div class="subpop-acts">
-      <a class="btn primary" href="/members/#join" data-close>Become a member →</a>
-      <button type="button" class="subpop-no" data-close>No thanks</button>
+      <a class="btn primary" href="/members/#join" data-close="join">Become a member →</a>
+      <button type="button" class="subpop-no" data-close="no thanks">No thanks</button>
     </div>
-    <p class="subpop-in">Already a member? <a href="/members/?back=%2F#login" data-close>Log in</a></p>
+    <p class="subpop-in">Already a member? <a href="/members/?back=%2F#login" data-close="login">Log in</a></p>
   </div>
 </div>
 <style>
@@ -2264,27 +2275,29 @@
   } catch (e) {}
   var card = pop.querySelector(".subpop-card"), prev = document.activeElement;
   function remember() { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
-  function close() {
+  function close(how) {
+    rlTrack("popup_close", how || "");
     pop.hidden = true; document.body.classList.remove("subpop-on");
     document.removeEventListener("keydown", onKey);
     remember();
     if (prev && prev.focus) prev.focus();
   }
   function onKey(e) {
-    if (e.key === "Escape") { close(); return; }
+    if (e.key === "Escape") { close("esc"); return; }
     if (e.key !== "Tab") return;
     var f = card.querySelectorAll("a[href], button"), first = f[0], last = f[f.length - 1];
     if (e.shiftKey && (document.activeElement === first || document.activeElement === card)) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
   pop.addEventListener("click", function (e) {
-    if (e.target === pop) { close(); return; }
+    if (e.target === pop) { close("clicked outside"); return; }
     var c = e.target.closest("[data-close]");
     if (!c) return;
-    if (c.tagName === "A") { remember(); return; }   // links navigate on their own
-    close();
+    if (c.tagName === "A") { remember(); rlTrack(c.getAttribute("data-close") === "login" ? "popup_login" : "popup_join"); return; }   // links navigate on their own
+    close(c.getAttribute("data-close"));
   });
   function show() {
+    rlTrack("popup_shown");
     pop.hidden = false; document.body.classList.add("subpop-on");
     document.addEventListener("keydown", onKey);
     card.focus();

@@ -12,6 +12,13 @@
 <meta property="og:image" content="https://runninglocalnews.com/media/deliverista-poster.jpg">
 <link rel="canonical" href="https://runninglocalnews.com/a/deliverista-hub/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>window.rlq=window.rlq||[];window.rlTrack=window.rlTrack||function(){rlq.push([].slice.call(arguments))};</script>
+<script defer src="/rl.js"></script>
+<script>
+(function(c,l,a,r,i,t,y){if(navigator.globalPrivacyControl===true||navigator.doNotTrack==="1")return;
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ztne7ownfg");
+</script>
 <link rel="preload" href="/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(/anton-latin-400-normal.woff2) format('woff2')}
@@ -115,7 +122,7 @@
         <div class="who" id="who" hidden></div>
         <div class="prose teaser" id="teaser"><p>During the most intense part of the nor'easter that swept through New York City in September, dozens of food delivery workers struggled in the streets outside of City Hall. Cars sped by and the violent rain battered everything they had, their clothes, phones, bikes and food-carrying bags. They needed to recharge their e-bike batteries to continue delivering, but they were locked behind a tiny QR code that could only be scanned with their waterlogged phones. This happened at the very place built to reduce scenes like this from unfolding — the city’s first Deliverista Hub, supposed to provide reprieve for these rough moments on the job.</p>
 <p>Since taking office, Mayor Zohran Mamdani has put food delivery workers at the center of attention in his push to expand worker rights. Mamdani’s administration won a $131.5 million landmark <a href="https://www.nyc.gov/site/dca/news/065-26/mayor-mamdani-wins-record-131-5-million-doordash-delivery-workers" rel="noopener">settlement</a> against DoorDash in September, which followed a broad expansion in pay transparency and tipping <a href="https://www.nyc.gov/site/dca/news/009-26/major-victory-nyc-delivery-workers-landmark-protections-take-effect-today" rel="noopener">protection</a> for delivery workers in January. Some workers say these differences haven’t changed much for them, and the Deliverista Hub is another example of a public undertaking, to the tune of more than $1 million, that has delivered unclear benefits for the workforce.</p></div>
-        <div class="gate" id="gate">
+        <div class="gate" id="gate" data-section="gate">
           <div class="m-label"><i></i>Members only</div>
           <h4 id="gate-title">The rest of this story is for members</h4>
           <p id="gate-copy">Running Local is paid for by the people who watch it. Members get every companion article, the members' chat with our reporters, and a vote on what we investigate next.</p>
@@ -132,7 +139,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="links"><a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">Instagram</a><a href="/members/">Members</a><a href="/#contact">Send a tip</a></div>
+    <div class="links"><a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">Instagram</a><a href="/members/">Members</a><a href="/#contact">Send a tip</a><a href="/privacy/">Privacy</a></div>
     <div class="copy">© 2026 Running Local News · New York, NY</div>
   </div>
 </footer>
@@ -150,8 +157,8 @@
   } catch (e) {}
   function loginUrl(){ return '/members/?back=' + encodeURIComponent(location.pathname) + '#login'; }
   Array.prototype.forEach.call(document.querySelectorAll('a[data-login]'), function(x){ x.href = loginUrl(); });
-  function showGate(t, c){ if (t) gTitle.textContent = t; if (c) gCopy.textContent = c; gate.hidden = false; story.classList.add('locked'); }
-  function unlock(html){ body.innerHTML = html; body.hidden = false; gate.hidden = true; story.classList.remove('locked'); }
+  function showGate(t, c){ rlTrack('gate_shown'); if (t) gTitle.textContent = t; if (c) gCopy.textContent = c; gate.hidden = false; story.classList.add('locked'); }
+  function unlock(html){ rlTrack('article_unlocked'); body.innerHTML = html; body.hidden = false; gate.hidden = true; story.classList.remove('locked'); }
   function renderWho(me){
     if (!me) { who.hidden = true; return; }
     who.innerHTML = 'Logged in as <b></b> · ' + (me.tier || 'not an active member') + ' · <a href="#" id="logout">Log out</a>';

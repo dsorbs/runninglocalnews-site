@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://runninglocalnews.com/members/">
 <link rel="canonical" href="https://runninglocalnews.com/members/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>window.rlq=window.rlq||[];window.rlTrack=window.rlTrack||function(){rlq.push([].slice.call(arguments))};</script>
+<script defer src="/rl.js"></script>
 <link rel="preload" href="/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(/anton-latin-400-normal.woff2) format('woff2')}
@@ -162,7 +164,7 @@
               <ul>
                 <li>Everything a Member gets. Same access.</li>
                 <li>You're paying more because you want this to exist.</li>
-                <li>Your name on the supporters list</li>
+                <li>Your name on the supporters list at the end of videos</li>
                 <li>Gold name in the Newsroom</li>
               </ul>
               <button type="button" class="btn primary" data-join="founding">Join as a Founding Member →</button>
@@ -240,7 +242,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="links"><a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">Instagram</a><a href="/#contact">Send a tip</a></div>
+    <div class="links"><a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">Instagram</a><a href="/#contact">Send a tip</a><a href="/privacy/">Privacy</a></div>
     <div class="copy">© 2026 Running Local News · New York, NY</div>
   </div>
 </footer>
@@ -266,6 +268,7 @@
   function cleanUrl(){ history.replaceState(null, '', location.pathname + (location.hash || '')); }
 
   // ---- after Stripe sends them back ----
+  if (qs.get('checkout')) rlTrack('checkout_return', qs.get('checkout'));
   if (qs.get('checkout') === 'success' && qs.get('session_id')) {
     say('Finishing up your membership…');
     post('/billing/complete', { session_id: qs.get('session_id') }).then(function(x){
@@ -361,6 +364,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-join]'), function(b){
     b.addEventListener('click', function(){
       var key = b.getAttribute('data-join') + '_' + period;
+      rlTrack('join_click', key);
       if (!find(key)) { nudge('join-nudge', 'That plan isn\'t available yet.', true); return; }
       b.disabled = true; nudge('join-nudge', 'Taking you to checkout…');
       post('/billing/checkout', { key: key }).then(function(x){
@@ -377,6 +381,7 @@
     e.preventDefault();
     var email = $('email').value.trim(); if (!email) return;
     var btn = this.querySelector('button'); btn.disabled = true; nudge('login-nudge', 'Sending…');
+    rlTrack('login_request');
     post('/auth/email', { email: email, back: qs.get('back') || '/members/' }).then(function(x){
       btn.disabled = false;
       if (x.s === 200) nudge('login-nudge', 'Check your email for the link. It works once and expires in 20 minutes. (No email? Look in spam, or try the address you paid with.)');
@@ -389,15 +394,18 @@
   // ---- account actions ----
   $('portal').onclick = function(){
     var b = this; b.disabled = true;
+    rlTrack('portal_open');
     post('/billing/portal', { back: '/members/' }).then(function(x){ b.disabled = false; if (x.s === 200 && x.j.url) location.href = x.j.url; else say(x.j.error || 'Couldn\'t open billing right now.', true); }).catch(function(){ b.disabled = false; say('Couldn\'t reach the members server.', true); });
   };
   $('connect-discord').onclick = function(){
     var b = this; b.disabled = true; nudge('disc-nudge', 'Opening Discord…');
+    rlTrack('discord_connect');
     post('/auth/discord/start', { back: '/members/' }).then(function(x){ b.disabled = false; if (x.s === 200 && x.j.url) location.href = x.j.url; else nudge('disc-nudge', x.j.message || x.j.error || 'Couldn\'t start the Discord connection.', true); }).catch(function(){ b.disabled = false; nudge('disc-nudge', 'Couldn\'t reach the members server.', true); });
   };
   function gift(cents){
     if (!(cents >= 100 && cents <= 100000)) { nudge('gift-nudge', 'Pick an amount between $1 and $1,000.', true); return; }
     nudge('gift-nudge', 'Taking you to checkout…');
+    rlTrack('gift_click', '$' + (cents / 100));
     post('/billing/gift', { amount_cents: cents, back: '/members/' }).then(function(x){ if (x.s === 200 && x.j.url) location.href = x.j.url; else nudge('gift-nudge', x.j.error || 'Couldn\'t start checkout.', true); }).catch(function(){ nudge('gift-nudge', 'Couldn\'t reach the members server.', true); });
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-gift]'), function(b){ b.addEventListener('click', function(){ gift(+b.getAttribute('data-gift')); }); });
