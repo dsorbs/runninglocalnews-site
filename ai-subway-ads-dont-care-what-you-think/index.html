@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Subway Ads Don't Care What You Think | Running Local News</title>
+<meta name="description" content="In this public space, a conversation is happening that is not meant for you.">
+<meta property="og:title" content="AI Subway Ads Don't Care What You Think">
+<meta property="og:description" content="In this public space, a conversation is happening that is not meant for you.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://runninglocalnews.com/a/ai-subway-ads-dont-care-what-you-think/">
+<link rel="canonical" href="https://runninglocalnews.com/a/ai-subway-ads-dont-care-what-you-think/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(/anton-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/inter-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(/inter-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(/inter-latin-700-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:800;font-display:swap;src:url(/inter-latin-800-normal.woff2) format('woff2')}
+  :root{--yellow:#FCCC0A;--black:#000;--white:#fff;--red:#EE352E;--paper:#F4F1EA;--display:'Anton',Impact,'Arial Narrow',sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--pad:clamp(16px,4vw,48px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);color:var(--black);background:var(--paper);line-height:1.5;font-size:17px}
+  a{color:inherit}
+  img,svg,video{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+  header.sign{background:var(--yellow)}
+  header.sign .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+  header.sign .logo{height:44px;width:auto}
+  header.sign nav{display:flex;align-items:center;gap:22px;font-weight:700;font-size:15px}
+  header.sign nav a{text-decoration:none}
+  header.sign nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  header.sign nav a.member{background:var(--black);color:var(--yellow);padding:10px 14px;border:3px solid var(--black);box-shadow:3px 3px 0 var(--red);margin-left:6px;white-space:nowrap}
+  header.sign nav a.member:hover{text-decoration:none;background:var(--red);color:#fff}
+  header.sign nav a.member .s{display:none}
+  @media (max-width:640px){header.sign nav{gap:12px;font-size:14px} header.sign nav a.member{padding:8px 10px;margin-left:0} header.sign nav a.hide-m{display:none} header.sign nav a.member .l{display:none} header.sign nav a.member .s{display:inline}}
+  main.art .wrap{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(56px,8vw,100px)}
+  .back{display:inline-block;font-weight:800;font-size:14px;text-decoration:none;margin-bottom:22px}
+  .back:hover{text-decoration:underline;text-underline-offset:4px}
+  .art-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(28px,5vw,64px);align-items:start}
+  .reel{position:sticky;top:20px}
+  .reel video{width:100%;aspect-ratio:9/16;background:#000;border:3px solid #000;box-shadow:6px 6px 0 #000}
+  .reel .cap{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:10px}
+  @media (max-width:900px){.art-grid{grid-template-columns:1fr}.reel{position:static;order:2;max-width:420px}}
+  .kicker{display:inline-block;background:var(--black);color:var(--yellow);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;margin-bottom:20px}
+  .story h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(36px,5.4vw,66px);line-height:1.1;letter-spacing:.005em;max-width:18ch}
+  .story h1.long{font-size:clamp(30px,4.3vw,54px);max-width:24ch;line-height:1.08}
+  .story h1 .hl{background:linear-gradient(transparent 6%,var(--yellow) 6%,var(--yellow) 96%,transparent 96%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .1em}
+  .dek{font-size:clamp(19px,2.1vw,23px);font-weight:500;line-height:1.4;margin-top:18px;max-width:34ch;color:#222}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:18px;padding-top:14px;border-top:3px solid #000;font-size:14px;font-weight:700}
+  .meta .dot{opacity:.4}
+  .meta a{text-decoration:underline;text-underline-offset:3px}
+  .who{font-size:13px;color:#555;margin-top:10px}
+  .who a{color:#000}
+  .prose{max-width:66ch;margin-top:26px}
+  #body{margin-top:0}
+  .prose p{font-size:18.5px;line-height:1.68;margin:0 0 1.15em}
+  #teaser > p:first-child::first-letter{font-family:var(--display);font-size:3.1em;line-height:.8;float:left;padding:.08em .12em 0 0}
+  .prose h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:30px;line-height:1.05;margin:1.4em 0 .5em}
+  .prose h3{font-size:21px;font-weight:800;margin:1.4em 0 .5em}
+  .prose h4{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin:1.4em 0 .5em}
+  .prose a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
+  .prose blockquote{border-left:8px solid var(--yellow);padding:6px 0 6px 18px;margin:1.3em 0;font-size:20px;font-weight:500;line-height:1.5}
+  .prose ul,.prose ol{margin:0 0 1.2em 1.3em;font-size:18px;line-height:1.6}
+  .prose li{margin-bottom:.35em}
+  .prose img{margin:1.3em 0;border:3px solid #000;box-shadow:6px 6px 0 #000}
+  .prose hr{border:0;border-top:3px solid #000;margin:2em 0;width:120px}
+  .prose code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:#e9e4d8;padding:1px 5px}
+  .teaser{position:relative}
+  .story.locked .teaser::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(rgba(244,241,234,0),var(--paper))}
+  .story.locked .teaser{max-height:none}
+  .gate{background:#111317;color:#fff;border:3px solid var(--yellow);box-shadow:10px 10px 0 #000;max-width:560px;padding:26px 26px 24px;margin:6px 0 30px}
+  .m-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin-bottom:12px}
+  .m-label i{width:8px;height:8px;background:var(--red);border-radius:50%;box-shadow:0 0 0 3px rgba(238,53,46,.25)}
+  .gate h4{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:32px;line-height:1;margin-bottom:10px}
+  .gate p{color:#c9ccd2;font-size:16px;margin-bottom:18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:16px;text-decoration:none;padding:15px 22px;border:3px solid var(--black);width:100%}
+  .btn.primary{background:var(--yellow);color:var(--black)}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--red)}
+  .gate .alt{margin-top:12px;font-size:14px;color:#9aa0a8;text-align:center;margin-bottom:0}
+  .gate .alt a{color:#fff}
+  .note{font-size:14px;color:#555;margin-top:10px}
+  .share{margin-top:34px;padding-top:18px;border-top:3px solid #000;font-size:14px;font-weight:700;display:flex;gap:14px;flex-wrap:wrap}
+  footer{background:var(--black);color:var(--white);margin-top:0}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px;font-size:14px}
+  footer a{text-decoration:none;font-weight:700}
+  footer a:hover{text-decoration:underline;text-underline-offset:4px}
+  footer .links{display:flex;flex-wrap:wrap;gap:18px}
+  footer .copy{color:#9aa0a8}
+</style>
+</head>
+<body>
+<header class="sign">
+  <div class="wrap">
+    <a href="/" aria-label="Running Local News home"><img class="logo" src="/logo-horizontal.svg" alt="Running Local"></a>
+    <nav aria-label="Main">
+      <a href="/a/">Articles</a>
+      <a href="/members/">Members</a>
+      <a class="member" href="/members/"><span class="l">Become a member</span><span class="s">Join</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="art">
+  <div class="wrap">
+    <a class="back" href="/a/">← All articles</a>
+    <div class="art-grid">
+      <article class="story locked">
+        <div class="kicker">Companion article</div>
+        <h1><span class="hl">AI Subway Ads Don't Care What You Think</span></h1>
+        <p class="dek">In this public space, a conversation is happening that is not meant for you.</p>
+        <div class="meta"><span>By David John</span><span class="dot">·</span><time datetime="2026-12-15">December 15, 2026</time><span class="dot">·</span><a href="https://www.instagram.com/reel/Defeu11BFh7/" rel="noopener">Watch the reel on Instagram ↗</a></div>
+        <div class="who" id="who" hidden></div>
+        <div class="prose teaser" id="teaser"><p>Look up from your phone on the 1 train and try to find an ad for something you would buy. You cannot. Instead, realize the car you’ve ridden in for years is now an odd combination of vandalized and alien. Vandalized, in that the familiar dingy, lurching, idly watchful experience has been papered over by a deeper feeling of dread. Alien, in that the messages projected onto you are almost incoherent, advertising a single gibberish word as the solution to problems you neither have nor understand.</p>
+<p>Advertisements are tendrils of capital. They creep out from under an office in Midtown, a startup in SoHo or a small business in Queens and flower in public spaces: billboards over the West Side Highway, screens in Times Square, the walls of the subway. They seek out different niches and produce wildly different flowers, aimed at different pockets of different people. Want a hat? Bet you'd like insurance! How about some beautiful clear skin?</p></div>
+        <div class="gate" id="gate">
+          <div class="m-label"><i></i>Members only</div>
+          <h4 id="gate-title">The rest of this story is for members</h4>
+          <p id="gate-copy">Running Local is paid for by the people who watch it. Members get every companion article, the members' chat with our reporters, and a vote on what we investigate next.</p>
+          <a class="btn primary" href="/members/">Become a member →</a>
+          <p class="alt">Already a member? <a href="/members/#login" data-login>Log in</a></p>
+        </div>
+        <div class="prose" id="body" hidden></div>
+        <div class="share"><span>Share:</span><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">@runninglocalnews</a><a href="mailto:?subject=AI%20Subway%20Ads%20Don't%20Care%20What%20You%20Think&body=https%3A%2F%2Frunninglocalnews.com%2Fa%2Fai-subway-ads-dont-care-what-you-think%2F">Email this</a></div>
+      </article>
+      <aside class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Defeu11BFh7/" data-instgrm-version="14" style="background:#fff;border:0;margin:0;max-width:540px;min-width:280px;width:100%"><a href="https://www.instagram.com/reel/Defeu11BFh7/" rel="noopener">View this post on Instagram</a></blockquote><p class="cap">The reel this article goes with</p></aside>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links"><a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">Instagram</a><a href="/members/">Members</a><a href="/#contact">Send a tip</a></div>
+    <div class="copy">© 2026 Running Local News · New York, NY</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var API = "https://rln-tips.djs2303-bda.workers.dev", SLUG = "ai-subway-ads-dont-care-what-you-think", PREVIEW = "";
+  var story = document.querySelector('.story'), who = document.getElementById('who'), gate = document.getElementById('gate'), body = document.getElementById('body');
+  var gTitle = document.getElementById('gate-title'), gCopy = document.getElementById('gate-copy');
+  var token = null;
+  try {
+    var m = location.hash.match(/[#&]rl_token=([^&]+)/);
+    if (m) { token = m[1]; localStorage.setItem('rl_token', token); history.replaceState(null, '', location.pathname); }
+    else token = localStorage.getItem('rl_token');
+  } catch (e) {}
+  function loginUrl(){ return '/members/?back=' + encodeURIComponent(location.pathname) + '#login'; }
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-login]'), function(x){ x.href = loginUrl(); });
+  function showGate(t, c){ if (t) gTitle.textContent = t; if (c) gCopy.textContent = c; gate.hidden = false; story.classList.add('locked'); }
+  function unlock(html){ body.innerHTML = html; body.hidden = false; gate.hidden = true; story.classList.remove('locked'); }
+  function renderWho(me){
+    if (!me) { who.hidden = true; return; }
+    who.innerHTML = 'Logged in as <b></b> · ' + (me.tier || 'not an active member') + ' · <a href="#" id="logout">Log out</a>';
+    who.querySelector('b').textContent = me.name || 'Member'; who.hidden = false;
+    who.querySelector('#logout').addEventListener('click', function(e){ e.preventDefault(); try { localStorage.removeItem('rl_token'); } catch (x) {} location.reload(); });
+  }
+  var h = {}; if (token) h['Authorization'] = 'Bearer ' + token;
+  var url = API + '/article?slug=' + encodeURIComponent(SLUG) + (PREVIEW ? '&key=' + encodeURIComponent(PREVIEW) : '');
+  fetch(url, { headers: h, cache: 'no-store' }).then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); }).then(function(x){
+    if (x.s !== 200) { showGate("This article isn't available right now", 'Try again in a minute.'); return; }
+    var a = x.j; renderWho(a.me);
+    if (!a.locked) { if (a.body_html) unlock(a.body_html); else { gate.hidden = true; story.classList.remove('locked'); } }
+    else if (a.me && !a.me.member) showGate("That account isn't an active member", 'Your login worked, but the membership has lapsed or never started. Join (or renew) to read the full article, then come back here.');
+    else if (a.me && a.me.member) showGate('This one is for ' + (a.min_tier || 'Founding') + ' members and up', 'Switch plans on the Members page to read the full article.');
+    else showGate();
+  }).catch(function(){ showGate("Couldn't reach the members server", 'Check your connection and try again in a minute.'); });
+})();
+</script>
+<script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
