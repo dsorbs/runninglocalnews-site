@@ -96,11 +96,9 @@
   <div class="wrap">
     <a href="/" aria-label="Running Local News home"><img class="logo" src="/logo-horizontal.svg" alt="Running Local"></a>
     <nav aria-label="Main">
-      <a class="hide-m" href="/#stories">Videos</a>
       <a href="/a/">Articles</a>
-      <a href="/#members">Members</a>
-      <a class="hide-m" href="/#contact">Contact</a>
-      <a class="member" href="https://www.patreon.com/c/RunningLocal/membership" rel="noopener"><span class="l">Become a member</span><span class="s">Join</span></a>
+      <a href="/members/">Members</a>
+      <a class="member" href="/members/"><span class="l">Become a member</span><span class="s">Join</span></a>
     </nav>
   </div>
 </header>
@@ -120,9 +118,9 @@
         <div class="gate" id="gate">
           <div class="m-label"><i></i>Members only</div>
           <h4 id="gate-title">The rest of this story is for members</h4>
-          <p id="gate-copy">Running Local is paid for by the people who watch it. Members get every companion article, a vote on what we investigate next, and more, from $5 a month.</p>
-          <a class="btn primary" href="https://www.patreon.com/c/RunningLocal/membership" rel="noopener">Become a member →</a>
-          <p class="alt">Already a member? <a href="https://www.patreon.com/c/RunningLocal/membership" rel="noopener" data-login>Log in with Patreon</a></p>
+          <p id="gate-copy">Running Local is paid for by the people who watch it. Members get every companion article, the members' chat with our reporters, and a vote on what we investigate next.</p>
+          <a class="btn primary" href="/members/">Become a member →</a>
+          <p class="alt">Already a member? <a href="/members/#login" data-login>Log in</a></p>
         </div>
         <div class="prose" id="body" hidden></div>
         <div class="share"><span>Share:</span><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">@runninglocalnews</a><a href="mailto:?subject=At%20New%20York%E2%80%99s%20%241%20Million%20Hub%20for%20Delivery%20Workers%2C%20Help%20Can%20Be%20Hard%20to%20Reach&body=https%3A%2F%2Frunninglocalnews.com%2Fa%2Fdeliverista-hub%2F">Email this</a></div>
@@ -134,7 +132,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="links"><a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">Instagram</a><a href="https://www.patreon.com/c/RunningLocal/membership" rel="noopener">Patreon</a><a href="/#contact">Send a tip</a></div>
+    <div class="links"><a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">Instagram</a><a href="/members/">Members</a><a href="/#contact">Send a tip</a></div>
     <div class="copy">© 2026 Running Local News · New York, NY</div>
   </div>
 </footer>
@@ -150,7 +148,7 @@
     if (m) { token = m[1]; localStorage.setItem('rl_token', token); history.replaceState(null, '', location.pathname); }
     else token = localStorage.getItem('rl_token');
   } catch (e) {}
-  function loginUrl(){ return API + '/auth/login?back=' + encodeURIComponent(location.origin + location.pathname); }
+  function loginUrl(){ return '/members/?back=' + encodeURIComponent(location.pathname) + '#login'; }
   Array.prototype.forEach.call(document.querySelectorAll('a[data-login]'), function(x){ x.href = loginUrl(); });
   function showGate(t, c){ if (t) gTitle.textContent = t; if (c) gCopy.textContent = c; gate.hidden = false; story.classList.add('locked'); }
   function unlock(html){ body.innerHTML = html; body.hidden = false; gate.hidden = true; story.classList.remove('locked'); }
@@ -166,8 +164,8 @@
     if (x.s !== 200) { showGate("This article isn't available right now", 'Try again in a minute.'); return; }
     var a = x.j; renderWho(a.me);
     if (!a.locked) { if (a.body_html) unlock(a.body_html); else { gate.hidden = true; story.classList.remove('locked'); } }
-    else if (a.me && !a.me.member) showGate("That Patreon account isn't a member yet", 'Join at any tier to read the full article, then come back here.');
-    else if (a.me && a.me.member) showGate('This one is for ' + (a.min_tier || 'Reporter') + ' members and up', 'Upgrade your membership on Patreon to read the full article.');
+    else if (a.me && !a.me.member) showGate("That account isn't an active member", 'Your login worked, but the membership has lapsed or never started. Join (or renew) to read the full article, then come back here.');
+    else if (a.me && a.me.member) showGate('This one is for ' + (a.min_tier || 'Founding') + ' members and up', 'Switch plans on the Members page to read the full article.');
     else showGate();
   }).catch(function(){ showGate("Couldn't reach the members server", 'Check your connection and try again in a minute.'); });
 })();

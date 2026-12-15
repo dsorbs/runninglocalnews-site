@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members | Running Local News</title>
+<meta name="description" content="Running Local is paid for by the people who watch it. Members get every companion article, the Newsroom chat with our reporters, and a vote on what we investigate next.">
+<meta property="og:title" content="Become a Running Local member">
+<meta property="og:description" content="Full companion articles, the members' chat with our reporters, and a vote on the next investigation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://runninglocalnews.com/members/">
+<link rel="canonical" href="https://runninglocalnews.com/members/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(/anton-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/inter-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(/inter-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(/inter-latin-700-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:800;font-display:swap;src:url(/inter-latin-800-normal.woff2) format('woff2')}
+  :root{--yellow:#FCCC0A;--black:#000;--white:#fff;--red:#EE352E;--paper:#F4F1EA;--asphalt:#2F363D;--display:'Anton',Impact,'Arial Narrow',sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--pad:clamp(16px,4vw,48px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);color:var(--black);background:var(--paper);line-height:1.5;font-size:17px}
+  a{color:inherit}
+  img,svg{display:block;max-width:100%}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+  header.sign{background:var(--yellow)}
+  header.sign .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+  header.sign .logo{height:44px;width:auto}
+  header.sign nav{display:flex;align-items:center;gap:22px;font-weight:700;font-size:15px}
+  header.sign nav a{text-decoration:none}
+  header.sign nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  header.sign nav a.member{background:var(--black);color:var(--yellow);padding:10px 14px;border:3px solid var(--black);box-shadow:3px 3px 0 var(--red);margin-left:6px;white-space:nowrap}
+  header.sign nav a.member:hover{text-decoration:none;background:var(--red);color:#fff}
+  header.sign nav a.member .s{display:none}
+  @media (max-width:640px){header.sign nav{gap:12px;font-size:14px} header.sign nav a.member{padding:8px 10px;margin-left:0} header.sign nav a.hide-m{display:none} header.sign nav a.member .l{display:none} header.sign nav a.member .s{display:inline}}
+  main .wrap{padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(56px,8vw,100px)}
+  .kicker{display:inline-block;background:var(--black);color:var(--yellow);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;margin-bottom:20px}
+  h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(38px,5vw,64px);line-height:1.18;letter-spacing:.01em;max-width:20ch}
+  h1 .hl{background:linear-gradient(transparent 6%,var(--yellow) 6%,var(--yellow) 96%,transparent 96%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .1em}
+  .lede{font-size:clamp(18px,2vw,22px);font-weight:500;max-width:46ch;margin-top:18px;color:#222}
+  .banner{display:none;margin:0 0 22px;padding:14px 18px;background:#000;color:#fff;border-left:8px solid var(--yellow);font-weight:600}
+  .banner.show{display:block}
+  .banner.bad{border-left-color:var(--red)}
+  .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:clamp(28px,4vw,44px)}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  .toggle{display:inline-flex;border:3px solid #000;background:#fff;margin:0 0 18px}
+  .toggle button{padding:10px 16px;font-weight:800;font-size:14px;border:0;background:transparent;cursor:pointer}
+  .toggle button[aria-pressed="true"]{background:#000;color:var(--yellow)}
+  .toggle .save{font-weight:700;color:#555;font-size:13px;margin-left:6px}
+  .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  @media (max-width:560px){.plans{grid-template-columns:1fr}}
+  .plan{background:#fff;border:3px solid #000;box-shadow:8px 8px 0 #000;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative}
+  .plan.founding{background:#111317;color:#fff;border-color:var(--yellow)}
+  .plan .name{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:30px;line-height:1}
+  .plan .tag{position:absolute;top:-14px;right:16px;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px}
+  .plan .price{font-family:var(--display);font-size:52px;line-height:1}
+  .plan .price small{font-family:var(--sans);font-size:15px;font-weight:700;margin-left:4px}
+  .plan .per{font-size:13px;color:#555;min-height:1.2em}
+  .plan.founding .per{color:#c9ccd2}
+  .plan ul{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:15px;margin:6px 0 8px}
+  .plan li{padding-left:22px;position:relative}
+  .plan li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;background:var(--yellow);border:2px solid #000}
+  .plan.founding li::before{border-color:var(--yellow)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:16px;text-decoration:none;padding:14px 20px;border:3px solid var(--black);cursor:pointer;width:100%;background:#fff}
+  .btn.primary{background:var(--yellow);color:var(--black)}
+  .btn.dark{background:var(--black);color:var(--yellow)}
+  .btn.ghost{background:transparent}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--red)}
+  .btn[disabled]{opacity:.55;cursor:wait;transform:none;box-shadow:none}
+  .plan.founding .btn{border-color:var(--yellow)}
+  .trial{font-size:13px;color:#555;margin-top:12px}
+  .side{display:flex;flex-direction:column;gap:22px}
+  .card{background:#fff;border:3px solid #000;padding:22px}
+  .card h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:28px;line-height:1;margin-bottom:10px}
+  .card p{font-size:15px;color:#333}
+  .card p + p{margin-top:8px}
+  .mform{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .mform label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .mform input{font:inherit;font-size:16px;padding:12px 14px;border:3px solid #000;background:#fff;min-height:48px}
+  .mform .row{display:flex;gap:10px;flex-wrap:wrap}
+  .mform .row input{flex:1 1 220px}
+  .mform .row .btn{width:auto}
+  .alt{font-size:14px;color:#555;margin-top:12px}
+  .alt a{color:#000}
+  .nudge{font-size:14px;font-weight:700;min-height:1.4em;margin-top:8px}
+  .nudge.bad{color:var(--red)}
+  /* account */
+  .acct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:clamp(28px,4vw,44px)}
+  @media (max-width:800px){.acct{grid-template-columns:1fr}}
+  .acct .card.full{grid-column:1 / -1}
+  .stat{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 16px;font-size:15px}
+  .stat b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#555;font-weight:800}
+  .pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;background:var(--yellow);border:2px solid #000}
+  .pill.off{background:#fff}
+  .pill.gold{background:#000;color:var(--yellow)}
+  .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .acts .btn{width:auto}
+  .gifts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .gifts button{font-weight:800;font-size:15px;padding:10px 14px;border:3px solid #000;background:#fff;cursor:pointer;min-height:44px}
+  .gifts button:hover{background:var(--yellow)}
+  .gifts input{font:inherit;width:110px;padding:9px 10px;border:3px solid #000;min-height:44px}
+  .who{font-size:14px;color:#555;margin-top:14px}
+  .who a{color:#000}
+  footer{background:var(--black);color:var(--white)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px;font-size:14px}
+  footer a{text-decoration:none;font-weight:700}
+  footer a:hover{text-decoration:underline;text-underline-offset:4px}
+  footer .links{display:flex;flex-wrap:wrap;gap:18px}
+  footer .copy{color:#9aa0a8}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header class="sign">
+  <div class="wrap">
+    <a href="/" aria-label="Running Local News home"><img class="logo" src="/logo-horizontal.svg" alt="Running Local"></a>
+    <nav aria-label="Main">
+      <a href="/a/">Articles</a>
+      <a href="/members/">Members</a>
+      <a class="member" href="/members/#join"><span class="l">Become a member</span><span class="s">Join</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="banner" id="banner" role="status"></div>
+
+    <!-- ===== not a member: join ===== -->
+    <section id="join" aria-labelledby="join-title">
+      <div class="kicker">Membership</div>
+      <h1 id="join-title"><span class="hl">Help Us Break the News</span></h1>
+      <p class="lede">Running Local is paid for by the people who watch it, not by ads. Members get every companion article in full, the Newsroom chat with our reporters, and a vote on what we investigate next.</p>
+
+      <div class="grid">
+        <div>
+          <div class="toggle" role="group" aria-label="Billing period">
+            <button type="button" id="t-month" aria-pressed="true">Monthly</button>
+            <button type="button" id="t-year" aria-pressed="false">Yearly <span class="save" id="save-note"></span></button>
+          </div>
+          <div class="plans">
+            <article class="plan" aria-labelledby="p-member">
+              <div class="name" id="p-member">Member</div>
+              <div class="price"><span id="price-member">$—</span><small id="per-member">/mo</small></div>
+              <div class="per" id="note-member"></div>
+              <ul>
+                <li>Every companion article, in full</li>
+                <li>The Newsroom: our members' chat with the reporters</li>
+                <li>A vote on which stories we investigate next</li>
+                <li>Access to new features as we roll them out</li>
+              </ul>
+              <button type="button" class="btn primary" data-join="member">Join as a Member →</button>
+            </article>
+            <article class="plan founding" aria-labelledby="p-founding">
+              <span class="tag">Pays for the next hire</span>
+              <div class="name" id="p-founding">Founding Member</div>
+              <div class="price"><span id="price-founding">$—</span><small id="per-founding">/mo</small></div>
+              <div class="per" id="note-founding"></div>
+              <ul>
+                <li>Everything a Member gets. Same access.</li>
+                <li>You're paying more because you want this to exist.</li>
+                <li>Your name on the supporters list</li>
+                <li>Gold name in the Newsroom</li>
+              </ul>
+              <button type="button" class="btn primary" data-join="founding">Join as a Founding Member →</button>
+            </article>
+          </div>
+          <p class="trial" id="trial-note">Cancel any time from this page. Receipts by email.</p>
+          <p class="nudge" id="join-nudge"></p>
+        </div>
+
+        <div class="side">
+          <div class="card" id="login">
+            <h2>Already a member?</h2>
+            <p>Type the email you joined with and we'll send you a login link. No password.</p>
+            <form class="mform" id="login-form">
+              <label for="email">Email</label>
+              <div class="row"><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"><button class="btn dark" type="submit">Email me a link</button></div>
+            </form>
+            <p class="nudge" id="login-nudge"></p>
+          </div>
+          <div class="card">
+            <h2>Where the money goes</h2>
+            <p>Reporters' time, records requests, transit to the story and the gear to shoot it.</p>
+            <p>Want to give once without a membership? <a href="#gift" id="gift-link">Send extra</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== member: account ===== -->
+    <section id="account" hidden aria-labelledby="acct-title">
+      <div class="kicker">Your membership</div>
+      <h1 id="acct-title"><span class="hl">You're in, <span id="acct-name">member.</span></span></h1>
+      <p class="lede" id="acct-lede">Thanks for paying for the reporting. Here's everything in one place.</p>
+      <div class="acct">
+        <div class="card">
+          <h2>Plan</h2>
+          <div class="stat">
+            <div><b>Plan</b><span id="st-plan">—</span></div>
+            <div><b>Status</b><span id="st-status">—</span></div>
+            <div><b>Renews</b><span id="st-renews">—</span></div>
+          </div>
+          <p id="plan-copy"></p>
+          <div class="acts">
+            <button type="button" class="btn dark" id="portal">Manage billing</button>
+            <a class="btn ghost" href="/members/#join" id="rejoin" hidden>Rejoin →</a>
+          </div>
+          <p class="who">Change your card, switch between Member and Founding, go yearly, or cancel. Stripe handles the page; we never see your card.</p>
+        </div>
+        <div class="card">
+          <h2>The Newsroom</h2>
+          <p id="disc-copy">The members' chat runs on Discord. Connect your Discord account once and we add you to the server with the right role. After that, it's in your Discord app.</p>
+          <div class="acts">
+            <button type="button" class="btn primary" id="connect-discord">Connect Discord →</button>
+            <a class="btn dark" href="https://discord.com/channels/1580785471229792326" id="open-chat" target="_blank" rel="noopener" hidden>Open Discord →</a>
+          </div>
+          <p class="nudge" id="disc-nudge"></p>
+        </div>
+        <div class="card full" id="gift">
+          <h2>Send extra</h2>
+          <p>A one-time gift on top of your membership. It goes to the same place: reporters' time and records requests.</p>
+          <div class="gifts">
+            <button type="button" data-gift="500">$5</button>
+            <button type="button" data-gift="2000">$20</button>
+            <button type="button" data-gift="5000">$50</button>
+            <input type="number" id="gift-custom" min="1" max="1000" step="1" placeholder="Other $" aria-label="Other amount in dollars">
+            <button type="button" id="gift-go">Send →</button>
+          </div>
+          <p class="nudge" id="gift-nudge"></p>
+        </div>
+      </div>
+      <p class="who">Logged in as <b id="who-name"></b> <span id="who-email"></span> · <a href="#" id="logout">Log out</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links"><a href="mailto:hello@runninglocalnews.com">hello@runninglocalnews.com</a><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">Instagram</a><a href="/#contact">Send a tip</a></div>
+    <div class="copy">© 2026 Running Local News · New York, NY</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var API = 'https://rln-tips.djs2303-bda.workers.dev';
+  var $ = function(id){ return document.getElementById(id); };
+  var banner = $('banner');
+  function say(msg, bad){ banner.textContent = msg; banner.className = 'banner show' + (bad ? ' bad' : ''); }
+  function nudge(id, msg, bad){ var n = $(id); n.textContent = msg || ''; n.className = 'nudge' + (bad ? ' bad' : ''); }
+  var qs = new URLSearchParams(location.search);
+  var token = null, me = null, prices = [], period = 'month', trialDays = 0;
+  try {
+    var m = location.hash.match(/[#&]rl_token=([^&]+)/);
+    if (m) { token = m[1]; localStorage.setItem('rl_token', token); history.replaceState(null, '', location.pathname + location.search); }
+    else token = localStorage.getItem('rl_token');
+  } catch (e) {}
+  function headers(json){ var h = {}; if (token) h['Authorization'] = 'Bearer ' + token; if (json) h['Content-Type'] = 'application/json'; return h; }
+  function post(path, body){ return fetch(API + path, { method: 'POST', headers: headers(true), body: JSON.stringify(body || {}) }).then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); }); }
+  function money(c){ return '$' + (c % 100 === 0 ? (c / 100) : (c / 100).toFixed(2)); }
+  function fmtDate(iso){ if (!iso) return '—'; var d = new Date(iso); return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' }); }
+  function cleanUrl(){ history.replaceState(null, '', location.pathname + (location.hash || '')); }
+
+  // ---- after Stripe sends them back ----
+  if (qs.get('checkout') === 'success' && qs.get('session_id')) {
+    say('Finishing up your membership…');
+    post('/billing/complete', { session_id: qs.get('session_id') }).then(function(x){
+      if (x.s === 200 && x.j.token) { token = x.j.token; try { localStorage.setItem('rl_token', token); } catch (e) {} say('You\'re in. Welcome to Running Local' + (x.j.plan === 'Founding' ? ', Founding Member' : '') + '. A welcome email with a login link for your other devices is on its way.'); cleanUrl(); loadMe(); }
+      else if (x.s === 200 && x.j.gift) { say('Thank you. Your gift went through.'); cleanUrl(); loadMe(); }
+      else { say('Your payment went through, but we couldn\'t finish signing you in automatically. Type your email below and we\'ll send a login link.', true); cleanUrl(); loadMe(); }
+    }).catch(function(){ say('Your payment went through, but we couldn\'t reach the members server. Type your email below and we\'ll send a login link.', true); loadMe(); });
+  } else {
+    if (qs.get('checkout') === 'cancel') say('No charge was made. Whenever you\'re ready.');
+    if (qs.get('gift') === 'thanks') { say('Thank you. Your gift went through.'); if (qs.get('session_id')) post('/billing/complete', { session_id: qs.get('session_id') }).catch(function(){}); }
+    if (qs.get('discord') === 'linked') say('Discord connected. You\'re in the Newsroom; it\'s in your Discord app now.');
+    if (qs.get('discord') === 'failed') say('Discord didn\'t connect. Try again; if it keeps failing, email hello@runninglocalnews.com.', true);
+    if (qs.get('login') === 'expired') say('That login link has expired or was already used. Request a fresh one below.', true);
+    if (qs.get('login') === 'failed') say('That login didn\'t go through. Try again below.', true);
+    if (qs.toString()) cleanUrl();
+    loadMe();
+  }
+
+  // ---- who's here ----
+  function loadMe(){
+    if (!token) { render(); return; }
+    fetch(API + '/me', { headers: headers(), cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(j){ me = j && j.loggedIn ? j : null; if (!me) { try { localStorage.removeItem('rl_token'); } catch (e) {} token = null; } render(); }).catch(function(){ render(); });
+  }
+  function render(){
+    var logged = !!(me && me.loggedIn), active = logged && me.member;
+    $('join').hidden = active;
+    $('account').hidden = !logged;
+    if (!logged) return;
+    $('acct-name').textContent = (me.name || 'member') + '.';
+    $('who-name').textContent = me.name || 'Member'; $('who-email').textContent = me.email ? '(' + me.email + ')' : '';
+    var b = me.billing || null;
+    if (me.provider !== 'stripe') {
+      // a staff login (no billing behind it)
+      $('st-plan').textContent = me.tier || '—'; $('st-status').innerHTML = active ? '<span class="pill">Active</span>' : '<span class="pill off">Not active</span>'; $('st-renews').textContent = '—';
+      $('plan-copy').textContent = active ? 'Staff account: nothing to bill.' : 'This login isn\'t an active member.';
+      $('portal').hidden = true;
+      $('disc-copy').textContent = 'Staff are already in the server. Open it in the Discord app.';
+      $('connect-discord').hidden = true;
+      $('open-chat').hidden = !active;
+      $('acct-lede').textContent = active ? 'Everything members see, in one place.' : 'Your login isn\'t an active member.';
+      $('rejoin').hidden = active;
+      return;
+    }
+    $('st-plan').textContent = b && b.plan ? (b.plan === 'Founding' ? 'Founding Member' : 'Member') + (b.interval ? ' · ' + (b.interval === 'year' ? 'yearly' : 'monthly') : '') : '—';
+    var st = b ? b.status : '';
+    $('st-status').innerHTML = active ? '<span class="pill' + (b.plan === 'Founding' ? ' gold' : '') + '">' + (st === 'trialing' ? 'Free trial' : st === 'past_due' ? 'Payment failed, retrying' : 'Active') + '</span>' : '<span class="pill off">' + (st === 'canceled' ? 'Canceled' : st || 'Not active') + '</span>';
+    $('st-renews').textContent = b && b.renews ? ((b.cancel_at_period_end || !active) ? (active ? 'Ends ' : 'Ended ') : (st === 'trialing' ? 'First charge ' : '')) + fmtDate(b.renews) : '—';
+    $('plan-copy').textContent = !active ? 'Your membership has ended. Rejoin below to get the articles, the chat and the vote back; your Discord stays connected.'
+      : b.cancel_at_period_end ? 'You\'ve canceled. Everything stays on until the end date, and you can undo it under Manage billing.'
+      : st === 'past_due' ? 'Your last payment didn\'t go through. Update your card under Manage billing to keep access.'
+      : b.plan === 'Founding' ? 'Thank you. Founding memberships are what let us plan more than a week ahead.' : 'Thanks for being a member. Switch to yearly or Founding any time under Manage billing.';
+    $('rejoin').hidden = active;
+    $('portal').hidden = !(b && b.portal);
+    $('acct-lede').textContent = active ? 'Thanks for paying for the reporting. Here\'s everything in one place.' : 'Your membership isn\'t active right now.';
+    var linked = me.discord && me.discord.linked;
+    $('connect-discord').textContent = linked ? 'Re-connect Discord' : 'Connect Discord →';
+    $('connect-discord').className = 'btn ' + (linked ? 'ghost' : 'primary');
+    $('connect-discord').hidden = !active;
+    $('open-chat').hidden = !(active && linked);
+    $('disc-copy').textContent = linked ? 'Connected as ' + (me.discord.username || 'your Discord account') + '. Your role in the server follows your membership automatically.' : (active ? 'The members\' chat runs on Discord. Connect your Discord account once and we add you to the server with the right role. After that, it\'s in your Discord app.' : 'Rejoin to get back into the Newsroom.');
+  }
+
+  // ---- prices + join ----
+  fetch(API + '/billing/prices', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(j){
+    prices = j.prices || []; trialDays = j.trial_days || 0;
+    if (!j.ready) { setNotReady(); return; }
+    var mm = find('member_month'), my = find('member_year');
+    if (mm && my && my.amount < mm.amount * 12) $('save-note').textContent = '· save ' + money(mm.amount * 12 - my.amount);
+    if (trialDays) $('trial-note').textContent = 'First ' + trialDays + ' days free, then your card is charged. Cancel any time from this page; receipts by email.';
+    paint();
+  }).catch(setNotReady);
+  function find(k){ for (var i = 0; i < prices.length; i++) if (prices[i].key === k) return prices[i]; return null; }
+  function setNotReady(){
+    $('price-member').textContent = '$—'; $('price-founding').textContent = '$—';
+    $('note-member').textContent = 'Memberships open soon.'; $('note-founding').textContent = '';
+    $('trial-note').textContent = 'Memberships aren\'t open yet. Email hello@runninglocalnews.com and we\'ll tell you the moment they are.';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-join]'), function(b){ b.textContent = 'Opening soon'; b.disabled = true; });
+  }
+  function note(plan){
+    var mo = find(plan + '_month'), yr = find(plan + '_year');
+    if (period === 'year') return yr ? 'That\'s ' + money(Math.round(yr.amount / 12)) + ' a month' + (mo && yr.amount < mo.amount * 12 ? ', ' + money(mo.amount * 12 - yr.amount) + ' less than monthly' : '') : '';
+    return yr ? 'or ' + money(yr.amount) + ' a year' : '';
+  }
+  function paint(){
+    var m = find('member_' + period), f = find('founding_' + period);
+    $('price-member').textContent = m ? money(m.amount) : '$—'; $('price-founding').textContent = f ? money(f.amount) : '$—';
+    $('per-member').textContent = $('per-founding').textContent = period === 'year' ? '/yr' : '/mo';
+    $('note-member').textContent = note('member'); $('note-founding').textContent = note('founding');
+    $('t-month').setAttribute('aria-pressed', period === 'month'); $('t-year').setAttribute('aria-pressed', period === 'year');
+  }
+  $('t-month').onclick = function(){ period = 'month'; paint(); };
+  $('t-year').onclick = function(){ period = 'year'; paint(); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-join]'), function(b){
+    b.addEventListener('click', function(){
+      var key = b.getAttribute('data-join') + '_' + period;
+      if (!find(key)) { nudge('join-nudge', 'That plan isn\'t available yet.', true); return; }
+      b.disabled = true; nudge('join-nudge', 'Taking you to checkout…');
+      post('/billing/checkout', { key: key }).then(function(x){
+        if (x.s === 200 && x.j.url) { location.href = x.j.url; return; }
+        b.disabled = false;
+        if (x.s === 409 && x.j.portal) { nudge('join-nudge', 'You already have an active membership. Use Manage billing to change it.'); loadMe(); }
+        else nudge('join-nudge', x.j.error || 'Couldn\'t start checkout. Try again in a minute.', true);
+      }).catch(function(){ b.disabled = false; nudge('join-nudge', 'Couldn\'t reach the members server.', true); });
+    });
+  });
+
+  // ---- login ----
+  $('login-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = $('email').value.trim(); if (!email) return;
+    var btn = this.querySelector('button'); btn.disabled = true; nudge('login-nudge', 'Sending…');
+    post('/auth/email', { email: email, back: qs.get('back') || '/members/' }).then(function(x){
+      btn.disabled = false;
+      if (x.s === 200) nudge('login-nudge', 'Check your email for the link. It works once and expires in 20 minutes. (No email? Look in spam, or try the address you paid with.)');
+      else nudge('login-nudge', x.j.error || 'That didn\'t work. Try again.', true);
+    }).catch(function(){ btn.disabled = false; nudge('login-nudge', 'Couldn\'t reach the members server.', true); });
+  });
+  if (location.hash === '#login') { setTimeout(function(){ var el = $('login'); if (el && !el.closest('[hidden]')) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); $('email').focus(); } }, 300); }
+  if (location.hash === '#join') { setTimeout(function(){ if (!$('join').hidden) $('join').scrollIntoView({ behavior: 'smooth' }); }, 300); }
+
+  // ---- account actions ----
+  $('portal').onclick = function(){
+    var b = this; b.disabled = true;
+    post('/billing/portal', { back: '/members/' }).then(function(x){ b.disabled = false; if (x.s === 200 && x.j.url) location.href = x.j.url; else say(x.j.error || 'Couldn\'t open billing right now.', true); }).catch(function(){ b.disabled = false; say('Couldn\'t reach the members server.', true); });
+  };
+  $('connect-discord').onclick = function(){
+    var b = this; b.disabled = true; nudge('disc-nudge', 'Opening Discord…');
+    post('/auth/discord/start', { back: '/members/' }).then(function(x){ b.disabled = false; if (x.s === 200 && x.j.url) location.href = x.j.url; else nudge('disc-nudge', x.j.message || x.j.error || 'Couldn\'t start the Discord connection.', true); }).catch(function(){ b.disabled = false; nudge('disc-nudge', 'Couldn\'t reach the members server.', true); });
+  };
+  function gift(cents){
+    if (!(cents >= 100 && cents <= 100000)) { nudge('gift-nudge', 'Pick an amount between $1 and $1,000.', true); return; }
+    nudge('gift-nudge', 'Taking you to checkout…');
+    post('/billing/gift', { amount_cents: cents, back: '/members/' }).then(function(x){ if (x.s === 200 && x.j.url) location.href = x.j.url; else nudge('gift-nudge', x.j.error || 'Couldn\'t start checkout.', true); }).catch(function(){ nudge('gift-nudge', 'Couldn\'t reach the members server.', true); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-gift]'), function(b){ b.addEventListener('click', function(){ gift(+b.getAttribute('data-gift')); }); });
+  $('gift-go').onclick = function(){ gift(Math.round(parseFloat($('gift-custom').value || '0') * 100)); };
+  $('gift-link').addEventListener('click', function(e){ if ($('account').hidden) { e.preventDefault(); gift(2000); } });
+  $('logout').addEventListener('click', function(e){ e.preventDefault(); try { localStorage.removeItem('rl_token'); } catch (x) {} token = null; me = null; render(); say('Logged out.'); });
+})();
+</script>
+</body>
+</html>
