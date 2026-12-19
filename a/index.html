@@ -56,6 +56,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
   .card p{font-size:15.5px;color:#333}
   .card .foot{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-top:2px solid #000;padding-top:10px;margin-top:6px}
   .card .foot .lock{background:var(--black);color:var(--yellow);padding:4px 8px}
+.card .foot .free{background:var(--yellow);color:var(--black);padding:4px 8px}
   .empty{margin-top:40px;font-size:18px;color:#444}
   footer{background:var(--black);color:var(--white)}
   footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px;font-size:14px}
@@ -109,7 +110,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
       c.appendChild(el('span', 'seg', a.segment || 'Companion article'));
       c.appendChild(el('h2', null, a.title));
       c.appendChild(el('p', null, a.dek || ''));
-      var f = el('div', 'foot'); f.appendChild(el('span', null, fmt(a.published_at))); f.appendChild(el('span', 'lock', 'Members')); c.appendChild(f);
+      var f = el('div', 'foot'); f.appendChild(el('span', null, fmt(a.published_at))); f.appendChild(a.free ? el('span', 'free', 'Free') : el('span', 'lock', 'Members')); c.appendChild(f);
       grid.appendChild(c);
     });
   }).catch(function(){ empty.textContent = "Couldn't load the article list. Try again in a minute."; empty.hidden = false; });
