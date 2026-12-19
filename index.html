@@ -104,11 +104,13 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
   .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
   .pi{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:center;padding-right:30px}
   .pi + .pi{padding:0 0 0 30px;border-left:1px solid var(--rule)}
-  .pi .thumb{aspect-ratio:3/4}
+  .pi .thumb{aspect-ratio:9/16}
   .pi .hed{font-size:25px;line-height:1.1;letter-spacing:-.016em}
   .pi .dek{font-size:16px}
   .parts{display:flex;gap:16px;margin-top:12px}
-  .parts a{font-weight:800;font-size:14px}
+  .parts a,.parts button{font-weight:800;font-size:14px}
+  .parts button{font-family:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+  .parts button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
   .boro{align-self:flex-start;background:#000;color:var(--yellow);font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px}
 
@@ -215,92 +217,161 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
     .bd-feed li .t{grid-column:2}
     .bd-fine{padding:12px 18px}
   }
-  /* ---- Your edition, as one strip: the biggest story for your address, with a newsstand beside it ---- */
-  /* --kw is the stand's width. Its roof peeks over the strip's top edge (the top 64 of the photo's 447 rows)
-     and its base stands on the bottom edge, so the strip's height follows from the stand's. */
-  .rls-sec{--kw:480px;--kr:30px;padding:calc(clamp(16px,2vw,28px) + var(--kw) * 64 / 790) 0 clamp(40px,5vw,60px)}
-  .rls{--np:#e8e1d0;--ink:#161513;--muted:#5d5648;--newsprint:url("data:image/webp;base64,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");position:relative;display:flex;flex-direction:column;justify-content:center;
-    min-height:calc(var(--kw) * 373 / 790 - 4px);padding:18px calc(var(--kw) * 729 / 790 + var(--kr) + 26px) 18px clamp(24px,3.2vw,46px);color:var(--ink);
-    background:var(--np) var(--newsprint) 0 0/256px 256px;background-blend-mode:multiply;border:1px solid #cdc5b1;
-    box-shadow:inset 0 0 34px rgba(120,96,48,.14),0 2px 0 -1px #e2dac7,0 2px 0 0 #c4baa2,0 4px 0 -1px #e2dac7,0 4px 0 0 #c4baa2,6px 11px 0 rgba(0,0,0,.13)}
-  .rls .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* ---- Your edition, as a small newsstand in the top row: the full edition's stories as papers on a rack ---- */
+  .nsx{--np:#ece6d6;--ink:#161513;--muted:#5d5648;--kg:#21443a;--kg2:#16312a;--newsprint:url("data:image/webp;base64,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");position:relative;min-height:100%;color:var(--ink)}
+  .nsx > .in{position:absolute;inset:0;display:flex;flex-direction:column}
+  .nsx .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* the stand: the Union Square photo, cut out; its sidewalk sits on the rack's top edge */
+  .nsx-k{position:relative;z-index:2;flex:0 0 auto;width:82%;aspect-ratio:790/447;margin:0 auto -7px;opacity:0;transition:opacity .3s;pointer-events:none}
+  .nsx-k.on{opacity:1}
+  .nsx-k img{display:block;width:100%;height:auto;filter:drop-shadow(4px 6px 0 rgba(0,0,0,.14))}
+  /* the panel under it, in the kiosk's own green */
+  .nsx-panel{position:relative;z-index:1;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--kg),var(--kg2));border:3px solid var(--black);box-shadow:8px 8px 0 var(--yellow)}
+  .nsx-head{flex:0 0 auto;padding:12px 12px 6px;color:#eef0e8}
+  .nsx-eye{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font:800 10px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+  .nsx-tag{padding:3px 6px 2px;background:var(--yellow);color:#000}
+  .nsx-where{color:#bcd3c6}
+  .nsx-hed{margin:7px 0 0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:25px;line-height:1;letter-spacing:.005em;color:#fff}
+  .nsx-sub{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:6px 0 0;font:600 11.5px/1.35 var(--sans);color:#bcd3c6}
+  .nsx-sub .t,.nsx-sub .c{display:none}   /* "hover", "click" or "tap" a paper: the layout rules at the end pick one */
+  .nsx-link{flex:0 0 auto;appearance:none;border:0;background:none;padding:0;font:700 11px/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .nsx-link:hover{color:var(--yellow)}
 
-  /* the newsstand: one photo, cut out, roof peeking over the strip */
-  .rls-k{position:absolute;z-index:2;right:var(--kr);top:calc(var(--kw) * -64 / 790);width:var(--kw);aspect-ratio:790/447;opacity:0;transition:opacity .3s;pointer-events:none}
-  .rls-k.on{opacity:1}
-  .rls-k img{display:block;width:100%;height:auto;filter:drop-shadow(5px 8px 0 rgba(0,0,0,.15))}
+  /* the rack: small papers, the lead across the top */
+  .nsx-rack{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:9px 9px;padding:6px 12px 12px}
+  .np{appearance:none;position:relative;display:flex;flex-direction:column;gap:4px;min-height:80px;min-width:0;padding:6px 8px 8px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;
+    background:var(--np) var(--newsprint) 0 0/256px 256px;background-blend-mode:multiply;border:1px solid #cdc4ab;border-top:3px solid var(--ink);box-shadow:2px 3px 0 rgba(0,0,0,.32);
+    transform:rotate(var(--rot,0deg));transition:transform .15s ease,box-shadow .15s ease}
+  .np.lead{grid-column:1 / -1;min-height:92px}
+  .np > *{flex-shrink:0}   /* a paper never squeezes its own text; if it doesn't fit, the rack lays out again */
+  .np:hover,.np[aria-expanded=true]{transform:rotate(0deg) translateY(-3px);box-shadow:4px 8px 0 rgba(0,0,0,.34);z-index:2}
+  .np:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;transform:rotate(0deg)}
+  .np-mast{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding-bottom:3px;border-bottom:1px solid rgba(22,21,19,.55);font:800 7.5px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .np-mast span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .np-mast.c{justify-content:center}
+  .np-mast b{flex:0 0 auto;font:700 italic 10px/1 Georgia,"Times New Roman",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+  .np.lead .np-mast b{font-size:12.5px}
+  .np-kick{font:800 8.5px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+  .np-hed{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:14.5px;line-height:1.02;letter-spacing:.005em;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+  .np.lead .np-hed{font-size:20px;-webkit-line-clamp:3}
+  .np-dek{display:none;font:400 11px/1.38 Georgia,"Times New Roman",serif;color:#3d382f;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  /* only a few papers: they take the room, and each shows a line of its story */
+  .nsx-rack.roomy{align-content:stretch;grid-auto-rows:auto}
+  .nsx-rack.roomy .np{justify-content:flex-start}
+  .nsx-rack.roomy .np-dek{display:-webkit-box}
+  .nsx-rack.roomy .np.lead .np-dek{-webkit-line-clamp:2}
+  .nsx-rack.fill{align-content:stretch;grid-auto-rows:auto}   /* the papers fit without their story lines: they still reach the foot of the rack */
+  .np-hed .rb{width:1em;height:1em;font-size:.72em;vertical-align:.08em}
+  .np.c-red{border-top-color:var(--red)}.np.c-red .np-kick{color:#c4241d}
+  .np.c-orange{border-top-color:#FF6319}.np.c-orange .np-kick{color:#c2470b}
+  .np.c-purple{border-top-color:#B933AD}.np.c-purple .np-kick{color:#9a2a90}
+  .np.c-train,.np.c-green{border-top-color:#00933C}.np.c-train .np-kick,.np.c-green .np-kick{color:#00733a}
+  .np.more{justify-content:center;background-color:#f6f1e3}
+  .np.more .np-hed{font-size:18px;-webkit-line-clamp:2}
+  .np.more .np-kick{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  /* before an address: the papers have no ink yet */
+  .np.blank{cursor:default}
+  .np.blank i{display:block;height:7px;margin-top:4px;background:rgba(22,21,19,.13)}
+  .np.blank i.s{width:58%}
+  .nsx-rack.ask .np{opacity:.5}
+  .nsx-rack.ask .np:hover{transform:rotate(var(--rot,0deg));box-shadow:2px 3px 0 rgba(0,0,0,.32)}
+  .nsx-rack.press .np.blank i{animation:nsx-ink 1.2s ease-in-out infinite alternate}
+  @keyframes nsx-ink{to{background:rgba(22,21,19,.26)}}
+  @media (prefers-reduced-motion:reduce){.nsx-rack.press .np.blank i{animation:none}.np{transition:none}}
 
-  /* the story */
-  .rls-main{position:relative;min-width:0}
-  .rls-eye{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;font:800 11px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase}
-  .rls-tag{display:inline-block;padding:4px 8px 3px;background:var(--ink);color:var(--np)}
-  .rls-tag.c-red{background:var(--red);color:#fff}
-  .rls-tag.c-orange{background:#FF6319;color:#000}
-  .rls-tag.c-purple{background:#B933AD;color:#fff}
-  .rls-tag.c-train,.rls-tag.c-green{background:#00933C;color:#fff}
-  .rls-where{color:var(--muted)}
-  .rls-wsec{display:none}
-  .rls-hed{margin:10px 0 0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.1vw,44px);line-height:.97;letter-spacing:.003em;overflow-wrap:anywhere;text-wrap:balance}
-  .rls-hed .rb.sm{width:1em;height:1em;font-size:.6em;vertical-align:.05em}
-  .rls-dek{margin:10px 0 0;max-width:88ch;font:400 16.5px/1.45 Georgia,"Times New Roman",serif}
-  .rls-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:13px 0 0;font:700 11px/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-  .rls-link{appearance:none;border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-  .rls-link:hover{color:var(--red)}
+  /* the address card, laid over the empty rack */
+  .nsx-card{position:absolute;z-index:3;left:12px;right:12px;top:50%;transform:translateY(-50%);padding:13px 12px 12px;background:var(--np) var(--newsprint) 0 0/256px 256px;background-blend-mode:multiply;border:2px solid var(--ink);box-shadow:4px 5px 0 rgba(0,0,0,.4)}
+  .nsx-form{margin:0}
+  .nsx-field{position:relative;display:flex}
+  .nsx-in{flex:1;min-width:0;width:100%;height:42px;padding:0 10px;border:2px solid var(--ink);border-right:0;border-radius:0;background:#fbf8f1;color:var(--ink);font:500 15px var(--sans)}
+  .nsx-in::placeholder{color:#8a8274}
+  .nsx-in:focus{outline:3px solid var(--yellow);outline-offset:0}
+  .nsx-go{flex:0 0 auto;height:42px;padding:0 15px;border:2px solid var(--ink);border-radius:0;background:var(--ink);color:#fbf8f1;font:800 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .nsx-go:hover,.nsx-go:focus-visible{background:var(--yellow);color:var(--ink)}
+  .nsx-sugg{position:absolute;z-index:6;left:0;right:0;top:100%;margin:0;padding:0;list-style:none;background:#fff;border:2px solid var(--ink);border-top:0;max-height:230px;overflow:auto;box-shadow:4px 6px 0 rgba(0,0,0,.2)}
+  .nsx-sugg li{padding:8px 10px;font:500 13.5px/1.3 var(--sans);cursor:pointer}
+  .nsx-sugg li[aria-selected=true],.nsx-sugg li:hover{background:var(--yellow)}
+  .nsx-note{margin:9px 0 0;font:400 12.5px/1.42 Georgia,"Times New Roman",serif;color:var(--muted)}
+  .nsx-note.err{color:#b3261e}
+  .nsx-card .nsx-link{margin-top:9px;color:var(--ink)}
+  .nsx-card .nsx-link:hover{color:var(--red)}
+  .nsx-bar{height:10px;border:2px solid var(--ink);background:#fbf8f1}
+  .nsx-bar i{display:block;height:100%;width:4%;background:var(--ink);transition:width .4s}
+  .nsx-quip{margin:9px 0 0;font:italic 400 13px/1.4 Georgia,"Times New Roman",serif;color:var(--muted)}
 
-  /* asking for the address */
-  .rls-form{position:relative;display:flex;max-width:620px;margin-top:16px}
-  .rls-field{position:relative;flex:1;min-width:0;display:flex}
-  .rls-in{flex:1;min-width:0;width:100%;height:52px;padding:0 16px;border:2px solid var(--ink);border-right:0;border-radius:0;background:#fbf8f1;color:var(--ink);font:500 17px var(--sans)}
-  .rls-in::placeholder{color:#8a8274}
-  .rls-in:focus{outline:3px solid var(--yellow);outline-offset:0}
-  .rls-go{flex:0 0 auto;height:52px;padding:0 20px;border:2px solid var(--ink);border-radius:0;background:var(--ink);color:#fbf8f1;font:800 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-  .rls-go:hover,.rls-go:focus-visible{background:var(--yellow);color:var(--ink)}
-  .rls-sugg{position:absolute;left:0;right:0;top:100%;z-index:30;margin:0;padding:0;list-style:none;background:#fbf8f1;border:2px solid var(--ink);border-top:0;box-shadow:6px 9px 0 rgba(0,0,0,.13)}
-  .rls-sugg li{padding:11px 16px;font:500 15px/1.3 var(--sans);cursor:pointer;border-top:1px solid rgba(22,21,19,.12)}
-  .rls-sugg li:first-child{border-top:0}
-  .rls-sugg li[aria-selected="true"],.rls-sugg li:hover{background:var(--yellow)}
-  .rls-note{margin:11px 0 0;font:500 13px/1.45 var(--sans);color:var(--muted)}
-  .rls-note.err{color:#b3261e;font-weight:700}
+  /* a paper's details: a card beside the stand */
+  .nsx-pop{position:absolute;z-index:40;top:0;right:calc(100% + 18px);width:410px;max-height:100%;overflow:auto;padding:16px 20px 18px;
+    background:var(--np) var(--newsprint) 0 0/256px 256px;background-blend-mode:multiply;border:2px solid var(--ink);box-shadow:9px 11px 0 rgba(0,0,0,.24);
+    opacity:0;transform:translateX(8px);transition:opacity .14s ease,transform .14s ease}
+  .nsx-pop.on{opacity:1;transform:none}
+  .nsx-px{position:absolute;top:6px;right:8px;appearance:none;border:0;background:none;padding:2px 6px;font:700 22px/1 var(--sans);color:var(--ink);cursor:pointer}
+  .nsx-px:hover{color:var(--red)}
+  .nsx-pop .pk{margin:0;padding-right:26px;font:800 10.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+  .nsx-pop .pk span{display:inline-block;padding:3px 6px 2px;background:var(--ink);color:var(--np)}
+  .nsx-pop .pk.c-red span{background:var(--red);color:#fff}
+  .nsx-pop .pk.c-orange span{background:#FF6319;color:#000}
+  .nsx-pop .pk.c-purple span{background:#B933AD;color:#fff}
+  .nsx-pop .pk.c-train span,.nsx-pop .pk.c-green span{background:#00933C;color:#fff}
+  .nsx-pop .ph{margin:9px 0 0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:29px;line-height:.98;letter-spacing:.004em;overflow-wrap:anywhere}
+  .nsx-pop .ph .rb{width:1em;height:1em;font-size:.6em;vertical-align:.08em}
+  .nsx-pop .pd{margin:11px 0 0;font:400 15.5px/1.47 Georgia,"Times New Roman",serif}
+  .nsx-pop .pb{margin:11px 0 0;padding-left:17px;font:400 14px/1.45 var(--sans)}
+  .nsx-pop .pb li{margin-top:5px}
+  .nsx-pop .pb a{color:inherit;text-underline-offset:3px}
+  .nsx-pop .pa{margin:10px 0 0;font:600 13.5px/1.42 var(--sans)}
+  .nsx-pop .pa a{color:inherit;text-underline-offset:3px}
+  .nsx-pop .prx{margin-top:13px;padding-top:9px;border-top:1px solid #cdc4ab}
+  .nsx-pop .prx p{margin:0;font:800 10.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+  .nsx-pop .prx p span{margin-left:6px;color:var(--muted)}
+  .nsx-pop .prx ul{margin:6px 0 0;padding-left:17px;font:400 13px/1.42 var(--sans)}
+  .nsx-pop .prx li{margin-top:3px}
+  .nsx-pop .prx i{font-style:normal;color:var(--muted)}
+  .nsx-pop .prx .more{list-style:none;margin-left:-17px;color:var(--muted)}
+  .nsx-pop .ps{margin:12px 0 0;font:700 10.5px/1.45 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .nsx-pop .pl{list-style:none;margin:10px 0 0;padding:0}
+  /* the "more stories" list: each headline in the serif, lighter than the card's title, with no section label and no change on hover. A click still opens the story. */
+  .nsx-pop .pl button{appearance:none;display:block;width:100%;padding:9px 0;border:0;border-top:1px solid #cdc4ab;background:none;text-align:left;font:400 16px/1.27 Georgia,"Times New Roman",serif;color:var(--ink);cursor:pointer}
+  .nsx-pback{appearance:none;margin:0 0 9px;padding:0;border:0;background:none;font:700 11px/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
-  /* going to press */
-  .rls-bar{height:6px;max-width:480px;margin-top:18px;background:rgba(22,21,19,.12)}
-  .rls-bar i{display:block;width:4%;height:100%;background:var(--ink);transition:width .5s}
-  .rls-quip{margin:11px 0 0;font:italic 400 15.5px/1.4 Georgia,"Times New Roman",serif;color:var(--muted)}
-
-  .rls-credit{margin:22px 2px 0;font:500 11px/1.4 var(--sans);color:#8a8274;text-align:right}
-  .rls-credit a{color:inherit}
-
-  @media (min-width:1180px){
-    .rls-hed{margin-top:8px}
-    .rls-dek{margin-top:8px}
-    .rls-foot{margin-top:11px}
+  /* Where the stand sits: in the top row, to the right of the Latest column. stand/front.css lays that row out.
+     From 1280px it has a fourth column, 256px wide like the video, and the stand takes it; the first block below
+     fits the stand's own parts to that width. Any narrower window gets the stand as a row of its own under the top
+     row (second block). view.js uses the same 1280px (its wide()) to choose between the card beside the stand and
+     the sheet. The second block is written as "not (min-width:1280px)" so the two can never both miss: on a scaled
+     display a window can be 1279.2px wide, which is neither "at least 1280" nor "at most 1279". */
+  @media (min-width:1280px){
+    .nsx-panel{box-shadow:6px 6px 0 var(--yellow)}
+    .nsx-head{padding:10px 10px 6px}
+    .nsx-hed{font-size:22px}
+    .nsx-rack{gap:8px;padding:6px 10px 10px}
+    .np{min-height:72px}
+    .np.lead{min-height:84px}
+    .np.blank i.s{display:none}   /* two lines of "ink" a blank paper, so the empty rack fits the column */
+    .nsx-rack.roomy .np-dek{-webkit-line-clamp:2}
+    .nsx-sub .n{display:none}     /* the neighborhood name: the line under the address stays one line */
+    .np-hed{font-size:13.5px}
+    .np.lead .np-hed{font-size:18px}
+    .nsx-card{left:10px;right:10px;padding:11px 10px 10px}
+    .nsx-pop{width:282px;padding:14px 16px 16px}   /* covers the Latest column and its gutters, never the lead story's text */
+    .nsx-pop .ph{font-size:25px}
   }
-
-  /* narrower screens: the stand moves to the strip's top-right corner, roof over the top edge */
-  @media (max-width:1179px){
-    .rls-sec{--kw:clamp(168px,24vw,260px);--kr:clamp(8px,2.4vw,26px);padding-top:calc(clamp(40px,5vw,60px) + var(--kw) * .25)}
-    .rls{display:block;min-height:0;padding:24px 30px 26px}
-    .rls-k{top:calc(var(--kw) * -.25)}
-    .rls-k img{filter:drop-shadow(3px 5px 0 rgba(0,0,0,.15))}
-    .rls-main::before{content:"";float:right;width:calc(var(--kw) * .92 + var(--kr) - 12px);height:calc(var(--kw) * .31 + 6px)}
-    .rls-hed{display:flow-root;padding-top:8px;font-size:clamp(34px,4vw,42px)}
-    .rls-credit{text-align:left}
+  @media not all and (min-width:1280px){
+    .tg .nsx{grid-column:1 / -1;min-height:0;margin-top:14px}
+    .nsx > .in{position:static}
+    .nsx-k{width:min(100%,420px);margin:0 auto -8px}
+    .nsx-rack{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .nsx-rack.ask{min-height:250px}
+    .nsx-card{left:50%;right:auto;width:min(440px,calc(100% - 24px));transform:translate(-50%,-50%)}
+    .nsx-pop{position:fixed;top:auto !important;left:50%;right:auto;bottom:12px;width:min(640px,calc(100% - 24px));max-height:72vh;transform:translate(-50%,12px)}
+    .nsx-pop.on{transform:translate(-50%,0)}
+    .nsx-sub .w{display:none}.nsx-sub .c{display:inline}
   }
-  @media (max-width:760px){
-    .rls-sec{--kr:8px;padding-top:64px}
-    .rls{padding:20px 18px 22px}
-    .rls-main::before{width:calc(var(--kw) - 4px);height:calc(var(--kw) * .274)}
-    .rls-eye{flex-direction:column;align-items:flex-start;gap:6px;font-size:10.5px;letter-spacing:.07em}
-    .rls-tsec{display:none}
-    .rls-wsec{display:block;margin-bottom:3px}
-    .rls-hed{display:block;clear:both;padding-top:6px;font-size:clamp(27px,7.6vw,34px)}
-    .rls-dek{font-size:15.5px}
-    .rls-form{clear:both;flex-wrap:wrap}
-    .rls-field{flex-basis:100%}
-    .rls-in{border-right:2px solid var(--ink);height:50px}
-    .rls-go{flex:1;height:48px;border-top:0}
+  @media (max-width:820px){
+    .tg .nsx{order:8;margin-top:30px}
+    .nsx-rack{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
-
+  @media (hover:none){.nsx-sub .w,.nsx-sub .c{display:none}.nsx-sub .t{display:inline}}
   .rb{--c:#808183;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;border:0;font-weight:800;font-size:17px;line-height:1;font-family:var(--sans);flex:none}
   .rb.dk{color:#000}
   .rb.sir{width:auto;min-width:36px;padding:0 9px;border-radius:18px;font-size:13px}
@@ -366,6 +437,65 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
     .player video{height:min(72vh,640px)}
     .player .info{text-align:center}
   }
+  /* ---- The front page, condensed (pages/home-d, the stand page). make_stand.py puts these rules last in the page's own
+     style block, so they win over home-b's. Desktop only: a window of 1180px or less keeps home-b's tablet and
+     phone layouts as they are. ("not (max-width:1180px)" is the exact opposite of home-b's own tablet rule.)
+
+     The top row is one row inside the page's own width, so its edges line up with the header and the sections
+     below: the video and the stand are the two framed blocks at either end, the same width and height, and the
+     lead story and Latest are the two text columns between them. Type steps down in one direction: lead
+     headline 27px, the stories below it 21px, Latest 14.5px.
+
+     The page itself is 52px narrower than home-b's (1148px inside its side padding, not 1200px): the four
+     columns and their gaps add up to that, so the header and every section narrow with the row and still line
+     up with it. ---- */
+  @media not all and (max-width:1180px){
+    /* The logo runs the full 72px height of the yellow bar (44px on tablets, phones and the other pages). The file has its own yellow
+       margins, in the header's #FCCC0A, above and below the line and the name, so they become the header's yellow. */
+    header.sign .logo{height:72px}
+    .wrap{max-width:1228px}   /* 256 + 304 + 236 + 256, three 32px gaps, and 40px of padding each side */
+    .front-top{padding:26px 0 38px}
+    .tg{grid-template-columns:256px minmax(0,1fr) 236px;gap:24px}
+    .lv{box-shadow:6px 6px 0 var(--yellow)}
+    .lt .hed{font-size:30px;line-height:1.08;letter-spacing:-.02em}
+    .lt .dek{font-size:16px;line-height:1.4;margin-top:9px}
+    .lt .by{font-size:12px;margin-top:9px;padding-bottom:11px}
+    .ex{margin-top:11px;font-size:14.5px;line-height:1.55}
+    .ex p + p{margin-top:9px}
+    .go{gap:12px;padding-top:10px;flex-wrap:nowrap}
+    .go .btn{flex:0 0 auto;font-size:13.5px;padding:9px 14px;border-width:2px}
+    .go small{font-size:12px;line-height:1.3}
+    .lat{padding-left:22px}
+    .lat .col-head{font-size:20px;padding-bottom:7px}
+    .lat ol{padding-top:2px}
+    .li{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:9px 0}
+    .li .hed{font-size:14.5px;line-height:1.2}
+    .li .chips{margin-bottom:5px}
+    .li .chip{font-size:9.5px;padding:1px 6px}
+    .li .by{font-size:11.5px;margin-top:5px}
+    .li .pbtn{left:5px;bottom:5px;width:22px;height:22px}
+    .li .pbtn::after{left:7px;top:5px;border-width:4.5px 0 4.5px 7px}
+
+    /* the rest of the page, on the same scale */
+    .sec{padding-bottom:44px}
+    .sec .col-head{font-size:24px;margin-bottom:18px}
+    .pi{grid-template-columns:150px minmax(0,1fr);gap:20px}
+    .pi .hed{font-size:21px}
+    .pi .dek{font-size:15px}
+    .band .wrap{padding-top:36px;padding-bottom:36px}
+    .band h2{font-size:44px}
+    .band p{font-size:16.5px}
+    footer .top{padding-top:56px;padding-bottom:36px}
+    footer h2{font-size:44px}
+    .sect-lede{font-size:16.5px}
+    .contact span{font-size:15.5px}   /* the email address fits its box on one line */
+  }
+  /* room for all four: the stand joins the row (stand.css and view.js use the same 1280px) */
+  @media (min-width:1280px){
+    /* video and stand 256px each, lead text 304px and Latest 236px, with 32px between columns */
+    .tg{grid-template-columns:256px minmax(0,304fr) minmax(0,236fr) 256px;gap:32px}
+    .lt .hed{font-size:27px;text-wrap:balance}   /* four lines in the 304px column; 30px runs five */
+  }
 </style>
 </head>
 <body>
@@ -398,23 +528,18 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
         <h2 class="col-head" id="latest-title">Latest</h2>
         <ol><li class="li"><button type="button" class="thumb play" data-video="/media/binoculars.hero.mp4" data-poster="/media/binoculars.poster.jpg" data-hed="The Tourist Binoculars Take Tap-to-Pay Now" data-by="David John · Nov. 11, 2026" data-href="https://www.instagram.com/runninglocalnews/reel/Dfnw2cDhiQ3/" aria-label="Play video: The Tourist Binoculars Take Tap-to-Pay Now"><video class="tv" muted loop playsinline preload="none" poster="/media/binoculars.poster.jpg" data-src="/media/binoculars.preview.mp4" aria-hidden="true" tabindex="-1"></video><span class="pbtn" aria-hidden="true"></span></button><div class="meta"><div class="chips"><span class="chip">Neighborhoods</span></div><h3 class="hed"><a href="https://www.instagram.com/runninglocalnews/reel/Dfnw2cDhiQ3/" rel="noopener">The Tourist Binoculars Take Tap-to-Pay Now</a></h3><p class="by"><span class="name">David John</span><span class="date">Nov. 11, 2026</span></p></div></li><li class="li"><button type="button" class="thumb play" data-video="/media/tip-table.hero.mp4" data-poster="/media/tip-table.poster.jpg" data-hed="We Investigate a Median in Harlem" data-by="Maximus Masiello and David John · Oct. 18, 2026" data-href="https://www.instagram.com/runninglocalnews/reel/DeplNubBvLX/" aria-label="Play video: We Investigate a Median in Harlem"><video class="tv" muted loop playsinline preload="none" poster="/media/tip-table.poster.jpg" data-src="/media/tip-table.preview.mp4" aria-hidden="true" tabindex="-1"></video><span class="pbtn" aria-hidden="true"></span></button><div class="meta"><div class="chips"><span class="chip">The Tip Table</span></div><h3 class="hed"><a href="https://www.instagram.com/runninglocalnews/reel/DeplNubBvLX/" rel="noopener">We Investigate a Median in Harlem</a></h3><p class="by"><span class="name">Maximus Masiello and David John</span><span class="date">Oct. 18, 2026</span></p></div></li><li class="li"><button type="button" class="thumb play" data-video="/media/subway-ai.hero.mp4" data-poster="/media/subway-ai.poster.jpg" data-hed="AI Ads on the Subway Are Out of Hand" data-by="David John · Oct. 14, 2026" data-href="https://www.instagram.com/runninglocalnews/reel/Defeu11BFh7/" aria-label="Play video: AI Ads on the Subway Are Out of Hand"><video class="tv" muted loop playsinline preload="none" poster="/media/subway-ai.poster.jpg" data-src="/media/subway-ai.preview.mp4" aria-hidden="true" tabindex="-1"></video><span class="pbtn" aria-hidden="true"></span></button><div class="meta"><div class="chips"><span class="chip">Transit &amp; streets</span></div><h3 class="hed"><a href="/a/ai-subway-ads-dont-care-what-you-think/">AI Ads on the Subway Are Out of Hand</a></h3><p class="by"><span class="name">David John</span><span class="date">Oct. 14, 2026</span></p></div></li></ol>
       </div></aside>
-    </div>
-  </section>
-
-  <section class="rls-sec" id="edition" aria-labelledby="rls-title" data-rl-private="strip" data-clarity-mask="true">
-    <div class="wrap">
-      <div class="rls" id="rls">
-        <div class="rls-k" aria-hidden="true"><img src="/media/newsstand-strip.png" alt="" width="790" height="447" decoding="async"></div>
-        <div class="rls-main" aria-live="polite"></div>
-      </div>
-      <p class="rls-credit">Built from NYC public records.</p>
+      <aside class="nsx" id="nsx" aria-labelledby="nsx-title" data-rl-private="stand" data-clarity-mask="true"><div class="in">
+        <div class="nsx-k" aria-hidden="true"><img src="/media/newsstand-strip.png" alt="" width="790" height="447" decoding="async"></div>
+        <div class="nsx-panel" aria-live="polite"></div>
+        <div class="nsx-pop" role="dialog" aria-labelledby="nsx-ph" hidden><button type="button" class="nsx-px" aria-label="Close">×</button><div class="nsx-pin"></div></div>
+      </div></aside>
     </div>
   </section>
 
   <section class="sec" id="transit" aria-labelledby="transit-title">
     <div class="wrap">
       <h2 class="col-head" id="transit-title">City Hall &amp; transit</h2>
-      <div class="pair"><article class="pi"><a class="thumb tcard" href="https://www.instagram.com/runninglocalnews/reel/DeFKhSVhxFw/" rel="noopener" aria-label="Watch on Instagram: The Council Spent Nine Hours on E-Bikes. Almost Nobody Brought Up Citi Bike Prices."><span class="tc-rail" aria-hidden="true"><i></i><i class="r"></i><i></i><i></i></span><span class="tc-title">Nine hours on bikes</span><span class="tc-play">▶ Watch</span></a><div class="meta"><div class="chips"><span class="chip">City Hall</span></div><h3 class="hed"><a href="https://www.instagram.com/runninglocalnews/reel/DeFKhSVhxFw/" rel="noopener">The Council Spent Nine Hours on E-Bikes. Almost Nobody Brought Up Citi Bike Prices.</a></h3><p class="dek">What riders are paying now barely came up at City Hall.</p><p class="by"><span class="name">Running Local</span><span class="date">Oct. 2026</span></p></div></article><article class="pi"><a class="thumb tcard" href="https://www.instagram.com/runninglocalnews/reel/DdmtyDEhP3B/" rel="noopener" aria-label="Watch on Instagram: Why Won’t the MTA Let Riders Board Through the Back Door of a Local Bus?"><span class="tc-rail" aria-hidden="true"><i></i><i class="r"></i><i></i><i></i></span><span class="tc-title">The MTA’s OMNY fiasco</span><span class="tc-play">▶ Watch</span></a><div class="meta"><div class="chips"><span class="chip">Transit &amp; streets</span><span class="chip">Two-part series</span></div><h3 class="hed"><a href="https://www.instagram.com/runninglocalnews/reel/DdmtyDEhP3B/" rel="noopener">Why Won’t the MTA Let Riders Board Through the Back Door of a Local Bus?</a></h3><p class="dek">Our series on the OMNY fiasco, in two parts.</p><p class="by"><span class="name">Running Local</span><span class="date">Parts I and II</span></p><p class="parts"><a href="https://www.instagram.com/runninglocalnews/reel/DdmtyDEhP3B/" rel="noopener">▶ Part I</a><a href="https://www.instagram.com/runninglocalnews/" rel="noopener">▶ Part II</a></p></div></article></div>
+      <div class="pair"><article class="pi"><button type="button" class="thumb play" data-video="/media/potholes.hero.mp4" data-poster="/media/potholes.poster.jpg" data-hed="Why Are the City’s Roads in Such Bad Shape?" data-by="Running Local · Nov. 24, 2026" data-href="https://www.instagram.com/runninglocalnews/reel/DgI6sW9hZtX/" aria-label="Play video: Why Are the City’s Roads in Such Bad Shape?"><video class="tv" muted loop playsinline preload="none" poster="/media/potholes.poster.jpg" data-src="/media/potholes.preview.mp4" aria-hidden="true" tabindex="-1"></video><span class="pbtn" aria-hidden="true"></span></button><div class="meta"><div class="chips"><span class="chip">Transit &amp; streets</span></div><h3 class="hed"><a href="https://www.instagram.com/runninglocalnews/reel/DgI6sW9hZtX/" rel="noopener">Why Are the City’s Roads in Such Bad Shape?</a></h3><p class="dek">A familiar foe emerges from the mist.</p><p class="by"><span class="name">Running Local</span><span class="date">Nov. 24, 2026</span></p></div></article><article class="pi"><button type="button" class="thumb play" data-video="/media/mta-omny-1.hero.mp4" data-poster="/media/mta-omny-1.poster.jpg" data-hed="Why Won’t the MTA Let Riders Board Through the Back Door of a Local Bus?" data-by="Running Local · Part I" data-href="https://www.instagram.com/runninglocalnews/reel/DdmtyDEhP3B/" aria-label="Play video: Why Won’t the MTA Let Riders Board Through the Back Door of a Local Bus? Part I"><video class="tv" muted loop playsinline preload="none" poster="/media/mta-omny-1.poster.jpg" data-src="/media/mta-omny-1.preview.mp4" aria-hidden="true" tabindex="-1"></video><span class="pbtn" aria-hidden="true"></span></button><div class="meta"><div class="chips"><span class="chip">Transit &amp; streets</span><span class="chip">Two-part series</span></div><h3 class="hed"><a href="https://www.instagram.com/runninglocalnews/reel/DdmtyDEhP3B/" rel="noopener">Why Won’t the MTA Let Riders Board Through the Back Door of a Local Bus?</a></h3><p class="dek">Our series on the OMNY fiasco, in two parts.</p><p class="by"><span class="name">Running Local</span><span class="date">Parts I and II</span></p><p class="parts"><button type="button" class="play" data-video="/media/mta-omny-1.hero.mp4" data-poster="/media/mta-omny-1.poster.jpg" data-hed="Why Won’t the MTA Let Riders Board Through the Back Door of a Local Bus?" data-by="Running Local · Part I" data-href="https://www.instagram.com/runninglocalnews/reel/DdmtyDEhP3B/">▶ Part I</button><button type="button" class="play" data-video="/media/mta-omny-2.hero.mp4" data-poster="/media/mta-omny-2.poster.jpg" data-hed="Why Won’t the MTA Let Riders Board Through the Back Door of a Local Bus?" data-by="Running Local · Part II" data-href="https://www.instagram.com/runninglocalnews/reel/DduSS1lBR0z/">▶ Part II</button></p></div></article></div>
     </div>
   </section>
 
@@ -496,12 +621,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <script>
 (function () {
   "use strict";
-  // Your edition, as a strip: an address in, the one headline the full edition would lead with out. The engine below is
-  // the full edition's, unchanged.
-  //
+  // Your edition: an address (and, if they like, the lines they ride) turns the bottom half of the page into a personal
   // front page built live from NYC Open Data, the State Liquor Authority and the MTA. Remembered in this browser for now;
   // on the real site the address, lines and last visit move to the member's account and the City queries go through the Worker.
-  var root = document.getElementById("rls"); if (!root) return;
+  var root = document.getElementById("nsx"); if (!root) return;
   var API = "https://data.cityofnewyork.us/resource/", NYS = "https://data.ny.gov/resource/", GEO = "https://geosearch.planninglabs.nyc/v2/";
   var MTA = "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/camsys%2Fsubway-alerts.json";
   var STORE = "rl-edition-v1", OLD = "rl-building-v1";
@@ -757,7 +880,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
         .sort(function (a, b) { return +b.document_amt - +a.document_amt; })[0] || null;
       var pq = [sale].concat(near ? [near] : []);
       var P = await soft(q("636b-3b5g", {$select: "document_id,party_type,name", $where: "document_id in(" + inList(pq.map(function (x) { return x.document_id; })) + ")", $limit: 60})) || [];
-      var who = function (doc, t) { return P.filter(function (p) { return p.document_id === doc.document_id && p.party_type === t; }).map(function (p) { return p.name; }); };
+      // Deeds and mortgages name people as well as companies. Only a company is ever named here (the rule for this page:
+      // company names only, never an individual owner's), so a buyer, seller or lender who is a person is left out and
+      // the story says "the new owner" instead.
+      var who = function (doc, t) { return P.filter(function (p) { return p.document_id === doc.document_id && p.party_type === t; }).map(function (p) { return p.name; }).filter(isBusiness); };
       L.sale = {date: sale.document_date || sale.recorded_datetime, rec: sale.recorded_datetime, price: +sale.document_amt, seller: who(sale, "1"), buyer: who(sale, "2"),
         debt: near ? {amt: +near.document_amt, lender: who(near, "2"), type: near.doc_type} : null};
     }
@@ -1566,6 +1692,16 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
   var yearOf = function (s) { var d = new Date(s); return isNaN(d) ? "" : d.getFullYear(); };
   var pct = function (x) { return (Math.round(+x * 1000) / 10) + "%"; };
   var roundK = function (n) { return n >= 1e6 ? money(n) : "$" + fmt(Math.round(n / 1000) * 1000); };
+  // Does a name from a public record read as a company? A business word has to be in it. "SURNAME, GIVEN" never
+  // counts, because Bank, Fund and Group are surnames too; and a personal or family trust, or an estate, is a person.
+  var BIZ_WORD = /\b(LLC|L\.L\.C|PLLC|INC|INCORPORATED|CORP|CORPORATION|LTD|LIMITED|LLP|L\.?P|COMPANY|BANK|F\.?S\.?B|CREDIT UNION|SAVINGS|MORTGAGE|FINANCIAL|FUNDING|CAPITAL|LENDING|GROUP|ENTERPRISES?|ASSOCIATES|ASSOCIATION|HOLDINGS|PARTNERS|REALTY|PROPERTIES|EQUITIES|MANAGEMENT|DEVELOPMENT|HDFC|HOUSING|FUND|AUTHORITY|CITIBANK|CITY OF NEW YORK)\b/i;
+  function isBusiness(s) {
+    s = String(s || "").trim();
+    var m = /^[^\s,]+,\s*(.*)$/.exec(s);   // one word, a comma, then the rest
+    if (m && !/^(LLC|L\.L\.C|PLLC|INC|CORP|LTD|LLP|L\.?P)\b|^(N\.A\.?|NATIONAL ASSOCIATION)$/i.test(m[1])) return false;
+    if (/\b(ESTATE OF|REVOCABLE|IRREVOCABLE|LIVING TRUST|FAMILY TRUST)\b/i.test(s)) return false;
+    return BIZ_WORD.test(s);
+  }
   function corpName(s) {
     return title(String(s || "").replace(/,\s*(?=(LLC|INC|CORP|L\.?P\.?)\b)/i, " "))
       .replace(/\bJpmorgan\b/g, "JPMorgan").replace(/\bTd\b/g, "TD").replace(/\bHsbc\b/g, "HSBC").replace(/\bNa\b|\bN\.a\.?/g, "N.A.").replace(/,?\s*N\.A\.$/, "")
@@ -2065,69 +2201,78 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
   }
 
 
-
-  // ---------- the strip: one address in, the single biggest story out ----------
-  // Same records, same scoring and same rotation as the full edition (a story that led in the past week steps back
-  // unless it's breaking), so the headline here is the one the full edition would put on its front.
-  var main = root.querySelector(".rls-main"), kio = root.querySelector(".rls-k");
+  // ---------- the stand: the full edition, shrunk to a newsstand beside the lead story ----------
+  // Same records, same scoring and same rotation as the full edition. The stand shows the top stories as small papers
+  // on the rack; hovering a paper (tapping it on a phone) opens the story's details.
+  var panel = root.querySelector(".nsx-panel"), pop = root.querySelector(".nsx-pop"), kio = root.querySelector(".nsx-k");
   var QUIPS = ["Asking HPD politely…", "Counting the rats so you don’t have to…", "Reading 311 calls…", "Following the LLCs. There are always LLCs…", "Checking the Sanitation tickets…", "Setting type…"];
   var STEPS = ["building", "block", "around", "lines", "reps", "insight", "file", "events", "watch"];
+  var SEC_NAME = {building: "Your building", block: "Your block", nearby: "Nearby", events: "This week", train: "Your train", reps: "Your reps"};
   var addrLine = function (place) { var s = street(String(place.label).split(",")[0]); return s.replace(/\.$/, "") + "."; };
   var plainText = function (h) { var d = document.createElement("div"); d.innerHTML = String(h || ""); return d.textContent.replace(/\s+/g, " ").trim(); };
-  // the first sentence, without stopping at "E. 116th St." or "Dec. 11"
-  var ABBR = /(?:^|\s)(?:[NESW]|St|Sts|Ave|Aves|Av|Blvd|Rd|Pl|Pkwy|Hwy|Dr|Ct|Ln|Ter|Mt|Ft|No|Nos|Inc|Co|Corp|Jr|Sr|Mr|Ms|Mrs|Dr|vs|Jan|Feb|Aug|Sept|Sep|Oct|Nov|Dec|a\.m|p\.m|U\.S)\.$/;
-  function sentencesOf(s) {
-    var out = [], re = /[.!?]["”’)]?(?=\s+["“‘(]?[A-Z0-9$])/g, m, from = 0;
-    while ((m = re.exec(s))) { if (ABBR.test(s.slice(from, m.index + 1))) continue; out.push(s.slice(from, m.index + m[0].length).trim()); from = m.index + m[0].length; }
-    if (s.slice(from).trim()) out.push(s.slice(from).trim());
-    return out;
-  }
-  // the first sentence that tells you something the headline doesn't
-  var STOP = {the: 1, and: 1, for: 1, from: 1, with: 1, that: 1, this: 1, your: 1, about: 1, since: 1, have: 1, has: 1, are: 1, were: 1, was: 1, its: 1, their: 1, them: 1, they: 1, into: 1, over: 1, than: 1, more: 1, most: 1, past: 1};
-  var wordsOf = function (t) { return String(t).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(function (w) { return w.length > 2 && !STOP[w] && !/^\d+$/.test(w); }); };
-  function trim(s) {   // a long sentence ends at its first ", and" or ";" past the opening, so it reads whole instead of trailing off
-    if (s.length <= 150) return s;
-    var m = /^(.{70,}?)(?:, and |; )/.exec(s);
-    return m ? m[1].replace(/[,;]$/, "") + "." : s;
-  }
-  function bestSentence(dek, hed) {
-    var S = sentencesOf(dek), H = {}; wordsOf(hed).forEach(function (w) { H[w] = 1; });
-    var pick = function (i) { var a = S[i], b = S[i + 1]; return a.length < 90 && b && (a + " " + b).length <= 170 ? a + " " + b : trim(a); };   // a short sentence brings the next one along
-    for (var i = 0; i < S.length; i++) { var W = wordsOf(S[i]); if (!W.length) continue; if (W.filter(function (w) { return H[w]; }).length / W.length < 0.5) return pick(i); }
-    return S.length ? pick(0) : "";
-  }
+  var wide = function () { return matchMedia("(min-width: 1280px)").matches; };   // the stand is a column beside Latest (stand.css uses the same width)
+  var F = [], E0 = null, pinned = false, openIdx = -1, hoverT = 0, leaveT = 0, escaping = false;
 
-  // ---- the newsstand: the Union Square stand, cut out ahead of time (media/newsstand-strip.png) ----
+  // ---- the newsstand photo: the Union Square stand, cut out ahead of time (media/newsstand-strip.png) ----
   function paintStand() {
     var im = kio && kio.querySelector("img"); if (!im) return;
     var show = function () { kio.classList.add("on"); };
     if (im.complete && im.naturalWidth) show(); else { im.addEventListener("load", show); im.addEventListener("error", show); }
   }
 
+  // ---- the rack ----
+  function sectionOf(f) { var p = String(f.kick || "").split(" · "); return {sec: p[0], topic: p.slice(1).join(" · ") || p[0]}; }
+  function mini(f, i) {
+    var s = sectionOf(f), rot = i === 0 ? -0.4 : [0.8, -0.7, 0.5, -0.9, 0.6, -0.5][i % 6];
+    var dek = f.dek ? plainText(f.dek) : f.briefs ? plainText(f.briefs.map(function (b) { return b.lead + " " + b.text; }).join(" ")).replace(/\s*\S+ ↗/g, "") : "";
+    return '<button type="button" class="np c-' + (f.color || "ink") + (i === 0 ? ' lead' : '') + '" data-i="' + i + '" style="--rot:' + rot + 'deg" aria-haspopup="dialog" aria-expanded="false" data-track="stand: open a paper">' +
+      (i === 0 ? '<span class="np-mast"><span>' + esc(s.sec) + '</span><b>Running Local</b></span>' : '<span class="np-mast c"><b>Running Local</b></span>') +
+      '<span class="np-kick">' + esc(i === 0 ? s.topic : s.sec) + '</span>' +
+      '<span class="np-hed">' + (f.hedHtml || esc(f.hed)) + '</span>' + (dek ? '<span class="np-dek">' + esc(dek) + '</span>' : '') + '</button>';
+  }
+  function moreCard(n) {
+    return '<button type="button" class="np more" data-more="1" style="--rot:0.6deg" aria-haspopup="dialog" aria-expanded="false" data-track="stand: open the rest">' +
+      '<span class="np-mast c"><b>Running Local</b></span><span class="np-hed">' + n + ' more ' + (n === 1 ? 'story' : 'stories') + '</span><span class="np-kick">See the whole stand</span></button>';
+  }
+  function blanks() {   // the empty rack, before an address: papers with no ink on them yet
+    return ["Your building", "Your block", "Nearby", "This week", "Your train"].map(function (s, i) {
+      return '<span class="np blank' + (i === 0 ? ' lead' : '') + '" style="--rot:' + [-0.4, 0.8, -0.7, 0.5, -0.9][i] + 'deg" aria-hidden="true">' + (i === 0 ? '<span class="np-mast"><span>' + s + '</span><b>Running Local</b></span>' : '<span class="np-mast c"><b>Running Local</b></span><span class="np-kick">' + s + '</span>') + '<i></i><i></i><i class="s"></i></span>';
+    }).join("");
+  }
+  // Lay out as many papers as the column has room for; whatever doesn't fit goes in the "more" card.
+  // When everything fits with room to spare, the papers grow and each shows a line of its story.
+  function fillRack(rack) {
+    var n = Math.min(F.length, wide() ? 7 : 9);
+    var draw = function (k, roomy) { rack.classList.remove("fill"); rack.classList.toggle("roomy", !!roomy); rack.innerHTML = F.slice(0, k).map(mini).join("") + (k < F.length ? moreCard(F.length - k) : ""); };
+    var over = function () { return rack.scrollHeight > rack.clientHeight + 1; };
+    draw(n, false);
+    if (!wide()) { if (n === F.length && F.length <= 4) draw(n, true); return; }
+    while (n > 2 && over()) { n--; draw(n, false); }
+    if (n === F.length) { draw(n, true); if (over()) draw(n, false); }
+    if (!rack.classList.contains("roomy")) rack.classList.add("fill");   // no story lines: the papers still stretch to the foot of the rack
+  }
+
   // ---- the views ----
-  function eye(tag, cls, where) {   // "Your block · Sanitation": on phones the section moves in front of the address so the label stays one line
-    if (!tag) return where ? '<p class="rls-eye"><span class="rls-where">' + esc(where) + '</span></p>' : '';   // headlines: just the address
-    var p = String(tag).split(" · "), sec = p.length > 1 ? p[0] + " · " : "", topic = p.length > 1 ? p.slice(1).join(" · ") : tag;
-    return '<p class="rls-eye"><span class="rls-tag' + (cls ? " c-" + cls : "") + '">' + (sec ? '<span class="rls-tsec">' + esc(sec) + '</span>' : '') + esc(topic) + '</span>' +
-      (where ? '<span class="rls-where">' + (sec ? '<span class="rls-wsec">' + esc(p[0]) + '</span>' : '') + esc(where) + '</span>' : '') + '</p>';
+  function head(eyeHtml, hedHtml, sub) {
+    return '<header class="nsx-head"><p class="nsx-eye">' + eyeHtml + '</p>' + (hedHtml ? '<h2 class="nsx-hed" id="nsx-title">' + hedHtml + '</h2>' : '') + (sub || '') + '</header>';
   }
   function viewAsk(msg) {
+    closePop(true);
     var saved = load();
-    main.innerHTML = eye("Your edition") +
-      '<h2 class="rls-hed" id="rls-title">What’s the biggest story on your block?</h2>' +
-      '<form class="rls-form" role="search" autocomplete="off"><label class="vh" for="rls-q">Your address</label>' +
-        '<div class="rls-field"><input id="rls-q" class="rls-in" type="text" placeholder="' + (window.matchMedia("(max-width:480px)").matches ? "Your address" : "Your address, like 306 East 116th Street") + '" aria-autocomplete="list" aria-controls="rls-sugg">' +
-        '<ul class="rls-sugg" id="rls-sugg" role="listbox" hidden></ul></div>' +
-        '<button type="submit" class="rls-go" data-track="strip: find it">Find it →</button></form>' +
-      (msg ? '<p class="rls-note err" role="alert">' + esc(msg) + '</p>' : '<p class="rls-note">We read the City’s public records for your address and print the biggest story here. Your address stays in this browser.</p>') +
-      (saved && saved.place ? '<p class="rls-foot"><button type="button" class="rls-link" id="rls-back" data-track="strip: back to saved address">Back to ' + esc(addrLine(saved.place)) + '</button></p>' : '');
+    panel.innerHTML = head('<span class="nsx-tag">Your edition</span>', 'What’s on your block?') +
+      '<div class="nsx-rack ask">' + blanks() +
+        '<div class="nsx-card"><form class="nsx-form" role="search" autocomplete="off"><label class="vh" for="nsx-q">Your address</label>' +
+          '<div class="nsx-field"><input id="nsx-q" class="nsx-in" type="text" placeholder="Your address" aria-autocomplete="list" aria-controls="nsx-sugg">' +
+          '<button type="submit" class="nsx-go" data-track="stand: find it">Go</button><ul class="nsx-sugg" id="nsx-sugg" role="listbox" hidden></ul></div></form>' +
+          (msg ? '<p class="nsx-note err" role="alert">' + esc(msg) + '</p>' : '<p class="nsx-note">We read the City’s public records for your address and fill the stand with what we find. Your address stays in this browser.</p>') +
+          (saved && saved.place ? '<button type="button" class="nsx-link" id="nsx-back" data-track="stand: back to saved address">Back to ' + esc(addrLine(saved.place)) + '</button>' : '') +
+        '</div></div>';
     wireAsk(function (place) { go(place); });
-    fitHed();
-    if (saved && saved.place) document.getElementById("rls-back").onclick = function () { rlTrack("strip_back"); go(saved.place); };
+    if (saved && saved.place) document.getElementById("nsx-back").onclick = function () { rlTrack("stand_back"); go(saved.place); };
   }
   function wireAsk(pick) {
-    var input = document.getElementById("rls-q"), list = document.getElementById("rls-sugg"), form = main.querySelector("form"), items = [], idx = -1, timer;
-    function draw() { list.hidden = !items.length; list.innerHTML = items.map(function (it, i) { return '<li role="option" aria-selected="' + (i === idx) + '" data-i="' + i + '" data-track="strip: picked a suggestion">' + esc(it.label) + '</li>'; }).join(""); }
+    var input = document.getElementById("nsx-q"), list = document.getElementById("nsx-sugg"), form = panel.querySelector("form"), items = [], idx = -1, timer;
+    function draw() { list.hidden = !items.length; list.innerHTML = items.map(function (it, i) { return '<li role="option" aria-selected="' + (i === idx) + '" data-i="' + i + '" data-track="stand: picked a suggestion">' + esc(it.label) + '</li>'; }).join(""); }
     function choose(it) { items = []; idx = -1; draw(); input.value = it.label; pick(it); }
     input.addEventListener("input", function () {
       clearTimeout(timer); var t = input.value.trim();
@@ -2145,66 +2290,127 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (idx >= 0 && items[idx]) return choose(items[idx]);
-      var t = input.value.trim(); if (!t) { input.focus(); return; }
+      var t = input.value.trim(); if (t.length < 3) return;
       suggest(t).then(function (res) { if (res[0]) choose(res[0]); else viewAsk("The City has never heard of that address. Bold of it to exist."); })
         .catch(function () { viewAsk("The City’s address lookup isn’t answering. Try again in a minute."); });
     });
   }
   function viewPress(place) {
-    main.innerHTML = eye("Your edition", "", addrLine(place)) + '<h2 class="rls-hed" id="rls-title">Going to press…</h2>' +
-      '<div class="rls-bar" role="progressbar" aria-label="Reading the records" aria-valuemin="0" aria-valuemax="' + STEPS.length + '" aria-valuenow="0"><i></i></div><p class="rls-quip">' + QUIPS[0] + '</p>';
+    closePop(true);
+    panel.innerHTML = head('<span class="nsx-tag">Your edition</span><span class="nsx-where">' + esc(addrLine(place)) + '</span>', 'Going to press…') +
+      '<div class="nsx-rack ask press">' + blanks() + '<div class="nsx-card"><div class="nsx-bar" role="progressbar" aria-label="Reading the records" aria-valuemin="0" aria-valuemax="' + STEPS.length + '" aria-valuenow="0"><i></i></div><p class="nsx-quip">' + QUIPS[0] + '</p></div></div>';
   }
-  function viewStory(f, E) {
-    var place = E.place;
-    var dek = bestSentence(plainText(f.dek), plainText(f.hedHtml || f.hed));
-    main.innerHTML = eye("", "", addrLine(place)) +
-      '<h2 class="rls-hed" id="rls-title">' + (f.hedHtml || esc(f.hed)) + '</h2>' +
-      (dek ? '<p class="rls-dek">' + esc(dek) + '</p>' : '') +
-      '<p class="rls-foot">' + (f.src ? '<span>Source: ' + esc(plainText(f.src).split(". ")[0].replace(/\.$/, "")) + '</span>' : '') + '<button type="button" class="rls-link" id="rls-change" data-track="strip: change address">Change address</button></p>';
-    document.getElementById("rls-change").onclick = function () { viewAsk(); setTimeout(function () { var i = document.getElementById("rls-q"); if (i) i.focus(); }, 0); };
-    fitHed();
+  function viewStand(E) {
+    panel.innerHTML = head('<span class="nsx-tag">Your edition</span><span class="nsx-where">' + esc(addrLine(E.place)) + '</span>', '',
+        '<p class="nsx-sub"><span>' + (E.nta ? '<span class="n">' + esc(E.nta.split("-")[0]) + ' · </span>' : '') + F.length + (F.length === 1 ? ' story' : ' stories') + ' · <span class="w">hover</span><span class="c">click</span><span class="t">tap</span> a paper</span><button type="button" class="nsx-link" id="nsx-change" data-track="stand: change address">Change</button></p>') +
+      '<div class="nsx-rack" role="list" aria-label="Stories for your address"></div>';
+    fillRack(panel.querySelector(".nsx-rack"));
+    document.getElementById("nsx-change").onclick = function () { viewAsk(); setTimeout(function () { var i = document.getElementById("nsx-q"); if (i) i.focus(); }, 0); };
   }
-  // ---- desktop: the strip keeps one height, so a long headline steps down in size until the story fits ----
-  function fitHed() {
-    var h = main.querySelector(".rls-hed"); if (!h) return;
-    h.style.fontSize = "";
-    if (matchMedia("(max-width: 1179px)").matches) return;
-    var cap = parseFloat(getComputedStyle(root).minHeight) || 0, f = parseFloat(getComputedStyle(h).fontSize);
-    while (cap && root.offsetHeight > cap + 1 && f > 28) { f -= 1; h.style.fontSize = f + "px"; }
-  }
-  var fitQ = 0;
-  window.addEventListener("resize", function () { clearTimeout(fitQ); fitQ = setTimeout(fitHed, 60); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHed);
-
   function viewQuiet(E) {
-    main.innerHTML = eye("", "", addrLine(E.place)) + '<h2 class="rls-hed" id="rls-title">Nothing stands out on your block today</h2>' +
-      '<p class="rls-dek">Nothing in the City’s records for your building, your block or the streets around it rises to a headline right now. We check again every day.</p>' +
-      '<p class="rls-foot"><button type="button" class="rls-link" id="rls-change" data-track="strip: change address">Change address</button></p>';
-    document.getElementById("rls-change").onclick = function () { viewAsk(); };
-    fitHed();
+    panel.innerHTML = head('<span class="nsx-tag">Your edition</span><span class="nsx-where">' + esc(addrLine(E.place)) + '</span>', 'A quiet day on your block',
+        '<p class="nsx-sub"><span>Nothing in the City’s records for your building, your block or the streets around it rises to a headline right now.</span><button type="button" class="nsx-link" id="nsx-change" data-track="stand: change address">Change</button></p>') +
+      '<div class="nsx-rack ask">' + blanks() + '</div>';
+    document.getElementById("nsx-change").onclick = function () { viewAsk(); };
   }
 
-  // ---- the lead, chosen exactly as the full edition chooses it ----
-  function lead(E) {
+  // ---- the details: a card beside the stand on a wide screen, a sheet from the bottom on a phone ----
+  function detail(f, back) {
+    var s = sectionOf(f), rx = f.rx || [];
+    return (back ? '<button type="button" class="nsx-pback" data-back="1">‹ All stories</button>' : '') +
+      '<p class="pk c-' + (f.color || "ink") + '"><span>' + esc(s.sec) + '</span> · ' + esc(s.topic) + '</p>' +
+      '<h3 class="ph" id="nsx-ph">' + (f.hedHtml || esc(f.hed)) + '</h3>' +
+      (f.dek ? '<p class="pd">' + esc(plainText(f.dek)) + '</p>' : '') +
+      (f.briefs && f.briefs.length ? '<ul class="pb">' + f.briefs.map(function (b) { return '<li><b>' + b.lead + '</b> ' + b.text + '</li>'; }).join("") + '</ul>' : '') +
+      (f.act ? '<p class="pa">' + f.act + '</p>' : '') +
+      (rx.length ? '<div class="prx"><p>How we know <span>' + plural(rx.length, "record") + '</span></p><ul>' + rx.slice(0, 5).map(function (x) { return '<li>' + esc(x.t) + ' <i>' + esc(x.s) + '</i></li>'; }).join("") + (rx.length > 5 ? '<li class="more">and ' + (rx.length - 5) + ' more</li>' : '') + '</ul></div>' : '') +
+      (f.src ? '<p class="ps">Source: ' + esc(plainText(f.src)) + '</p>' : '');
+  }
+  function listAll() {
+    return '<p class="pk">The whole stand</p><h3 class="ph" id="nsx-ph">' + F.length + ' stories for ' + esc(addrLine(E0.place)) + '</h3><ol class="pl">' +
+      F.map(function (f, i) { return '<li><button type="button" data-pick="' + i + '">' + (f.hedHtml || esc(f.hed)) + '</button></li>'; }).join("") + '</ol>';   // the headline alone: no section label
+  }
+  function place(btn) {
+    if (!wide()) { pop.style.top = ""; return; }
+    var r = root.getBoundingClientRect(), b = btn.getBoundingClientRect();
+    var top = Math.max(0, Math.min(b.top - r.top - 6, r.height - pop.offsetHeight));
+    pop.style.top = top + "px";
+  }
+  function openPop(btn, pin) {
+    clearTimeout(leaveT);
+    var more = btn.dataset.more, i = more ? -2 : +btn.dataset.i;
+    if (openIdx === i && pop.classList.contains("on")) { if (pin) pinned = true; return; }
+    $$(".nsx .np[aria-expanded=true]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    btn.setAttribute("aria-expanded", "true");
+    openIdx = i; pinned = !!pin;
+    pop.querySelector(".nsx-pin").innerHTML = more ? listAll() : detail(F[i]);
+    pop.hidden = false; pop.classList.add("on");
+    place(btn);
+    rlTrack("stand_open", more ? "more" : F[i].sec);
+  }
+  function closePop(now) {
+    clearTimeout(leaveT);
+    var go = function () { pop.classList.remove("on"); pop.hidden = true; openIdx = -1; pinned = false; $$(".nsx .np[aria-expanded=true]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); }); };
+    if (now === true) go(); else leaveT = setTimeout(function () { if (!pinned) go(); }, 160);
+  }
+  root.addEventListener("pointerover", function (e) {
+    if (e.pointerType !== "mouse" || !wide()) return;
+    var b = e.target.closest(".nsx .np[data-i], .nsx .np[data-more]"); if (!b || pinned) return;
+    clearTimeout(hoverT); clearTimeout(leaveT); hoverT = setTimeout(function () { openPop(b, false); }, 90);
+  });
+  root.addEventListener("pointerout", function (e) {
+    if (e.pointerType !== "mouse" || !wide() || pinned) return;
+    var to = e.relatedTarget;
+    if (to && (pop.contains(to) || (to.closest && to.closest(".nsx .np[data-i], .nsx .np[data-more]")))) return;
+    clearTimeout(hoverT); closePop();
+  });
+  pop.addEventListener("pointerenter", function () { clearTimeout(leaveT); });   // reaching the card cancels the close that leaving the paper started
+  pop.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && !pinned && wide()) closePop(); });
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest(".nsx .np[data-i], .nsx .np[data-more]");
+    if (b) { e.preventDefault(); if (pinned && openIdx === (b.dataset.more ? -2 : +b.dataset.i)) closePop(true); else openPop(b, true); return; }
+    var pick = e.target.closest("[data-pick]");
+    if (pick) { var i = +pick.dataset.pick; pop.querySelector(".nsx-pin").innerHTML = detail(F[i], true); pinned = true; rlTrack("stand_open", F[i].sec); return; }
+    if (e.target.closest("[data-back]")) { pop.querySelector(".nsx-pin").innerHTML = listAll(); return; }
+    if (e.target.closest(".nsx-px")) { closePop(true); return; }
+  });
+  document.addEventListener("click", function (e) { if (pinned && !root.contains(e.target)) closePop(true); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pop.classList.contains("on")) { var b = root.querySelector(".np[aria-expanded=true]"); closePop(true); if (b) { escaping = true; b.focus(); escaping = false; } } });   // focus goes back to the paper without opening its card again
+  root.addEventListener("focusin", function (e) { var b = e.target.closest && e.target.closest(".nsx .np[data-i], .nsx .np[data-more]"); if (b && wide() && !pinned && !escaping) openPop(b, false); });
+  var rz = 0;
+  window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { var r = panel.querySelector(".nsx-rack:not(.ask)"); if (r && F.length) { closePop(true); fillRack(r); } }, 120); });
+
+  // ---- the stories, chosen exactly as the full edition chooses them ----
+  function stories(E) {
     var T = sTrain(E);
     E.train = {nowA: T.nowA, next: T.next};
-    var F = findings(E, E.I, E.last);
+    var L = findings(E, E.I, E.last);
     var wk = Date.now() - 7 * 864e5, PL = E.prevLeads || {};
-    F.forEach(function (f) { if (f.score < 90 && PL[f.kick] > wk) f.score -= 30; });
-    F.sort(function (a, b) { return b.score - a.score; });
+    L.forEach(function (f) { if (f.score < 90 && PL[f.kick] > wk) f.score -= 30; });
+    L.sort(function (a, b) { return b.score - a.score; });
     var side = function (f) { return f.sec === "train" || f.sec === "events"; };
-    if (F[0] && side(F[0])) for (var li = 1; li < F.length; li++) if (!side(F[li])) { F.unshift(F.splice(li, 1)[0]); break; }
-    if (F[0]) {
-      var st = load() || {}, L = {}; Object.keys(PL).forEach(function (k) { if (PL[k] > Date.now() - 14 * 864e5) L[k] = PL[k]; });
-      L[F[0].kick] = Date.now(); st.leads = L; save(st);
+    if (L[0] && side(L[0])) for (var li = 1; li < L.length; li++) if (!side(L[li])) { L.unshift(L.splice(li, 1)[0]); break; }
+    if (L[0]) {
+      var st = load() || {}, K = {}; Object.keys(PL).forEach(function (k) { if (PL[k] > Date.now() - 14 * 864e5) K[k] = PL[k]; });
+      K[L[0].kick] = Date.now(); st.leads = K; save(st);
     }
-    return F[0] || null;
+    return L;
+  }
+
+  // The full edition always printed a calendar for the week and a page on who represents you; they go after the stories.
+  function pages(E, S) {
+    var out = [], V = null, R = null, has = function (sec) { return S.some(function (f) { return f.sec === sec; }); };
+    try { V = sEvents(E); } catch (e) { console.warn("events page", e); }
+    try { R = sReps(E); } catch (e) { console.warn("reps page", e); }
+    if (V && !V.empty && V.hed && !has("events")) out.push({sec: "events", kick: plainText(V.kick), hedHtml: V.hed, hed: plainText(V.hed), dek: V.dek, src: V.src, color: "orange"});
+    if (R && R.briefs && R.briefs.length) out.push({sec: "reps", kick: "Your reps · " + plainText(R.kick), hedHtml: R.hed, hed: plainText(R.hed), briefs: R.briefs, color: "ink"});
+    return out;
   }
 
   async function go(place) {
-    rlTrack("strip_search", ["", "Manhattan", "Bronx", "Brooklyn", "Queens", "Staten Island"][+String(place.bbl || "")[0]] || "");   // borough only, never the address
+    rlTrack("stand_search", ["", "Manhattan", "Bronx", "Brooklyn", "Queens", "Staten Island"][+String(place.bbl || "")[0]] || "");   // borough only, never the address
     viewPress(place);
-    var done = 0, qi = 1, bar = main.querySelector(".rls-bar"), fill = bar.querySelector("i"), quip = main.querySelector(".rls-quip");
+    var done = 0, qi = 1, bar = panel.querySelector(".nsx-bar"), fill = bar.querySelector("i"), quip = panel.querySelector(".nsx-quip");
     var qt = setInterval(function () { quip.textContent = QUIPS[qi++ % QUIPS.length]; }, 1400);
     var tick = function () { done++; fill.style.width = Math.max(4, Math.round(done / STEPS.length * 100)) + "%"; bar.setAttribute("aria-valuenow", done); };
     try {
@@ -2213,16 +2419,16 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
       clearInterval(qt);
       E.lines = lines.slice(); E.last = same ? prev.lastVisit : null; E.prevLeads = (same && prev.leads) || {};
       save({place: place, lines: E.lines, lastVisit: new Date().toISOString(), nta: E.nta, leads: E.prevLeads});
-      var f = lead(E);
-      if (f) { rlTrack("strip_result", f.sec + " / " + String(f.kick || "").split("·").pop().trim()); viewStory(f, E); } else { rlTrack("strip_quiet"); viewQuiet(E); }
+      E0 = E; var S = stories(E); F = S.concat(pages(E, S));
+      if (F.length) { rlTrack("stand_result", F.length + " stories / lead " + F[0].sec); viewStand(E); } else { rlTrack("stand_quiet"); viewQuiet(E); }
     } catch (e) {
-      clearInterval(qt); console.error(e); rlTrack("strip_error");
+      clearInterval(qt); console.error(e); rlTrack("stand_error");
       viewAsk("The City’s servers, like your radiator, are briefly unresponsive. Try again in a minute.");
     }
   }
 
   paintStand();
-  viewAsk();   // always open on the empty address prompt; a returning reader gets a "Back to <address>" link
+  viewAsk();   // always opens on the address prompt; a returning reader gets a "Back to <address>" link
 })();
 </script>
 <div class="subpop" id="subpop" data-section="popup" hidden>
