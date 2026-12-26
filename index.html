@@ -2472,16 +2472,20 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 </style>
 <script>
 (function () {
-  // Membership pop-up: opens as soon as the homepage loads. Skipped for active members, and for 7 days after
-  // someone closes it or clicks through.
+  // Membership pop-up. On a computer it opens as soon as the homepage loads. On a phone it waits until the visitor is
+  // three quarters of the way down the page, past the stand (a trial since Dec 26, 2026). Skipped for active members,
+  // and for 7 days after someone closes it or clicks through.
   var KEY = "rl-subpop-v1", pop = document.getElementById("subpop");
   if (!pop) return;
+  // "A phone" is what the analytics log as device "mobile": the same test as anDevice() in the Worker, so the log can
+  // split the results the way this does. Keep the two the same.
+  var ua = navigator.userAgent || "", phone = !/iPad|Tablet/i.test(ua) && /Mobi|Android|iPhone/i.test(ua);
   var tok = null;
   try {
     if (Date.now() - (+localStorage.getItem(KEY) || 0) < 7 * 864e5) return;
     tok = localStorage.getItem("rl_token");
   } catch (e) {}
-  var card = pop.querySelector(".subpop-card"), prev = document.activeElement;
+  var card = pop.querySelector(".subpop-card"), prev = null;
   function remember() { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
   function close(how) {
     rlTrack("popup_close", how || "");
@@ -2504,18 +2508,37 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
     if (c.tagName === "A") { remember(); rlTrack(c.getAttribute("data-close") === "login" ? "popup_login" : "popup_join"); return; }   // links navigate on their own
     close(c.getAttribute("data-close"));
   });
-  function show() {
-    rlTrack("popup_shown");
+  var done = false;
+  function show(how) {   // how it opened, for the analytics: "load" or "scroll75"
+    if (done) return; done = true;
+    rlTrack("popup_shown", how);
+    prev = document.activeElement;
     pop.hidden = false; document.body.classList.add("subpop-on");
     document.addEventListener("keydown", onKey);
     card.focus();
   }
-  if (!tok) { show(); return; }
+  // Three quarters of the way down the page: the same sum rl.js uses for its "scroll 75" event, so the two agree.
+  function deep() {
+    var d = document.documentElement, max = (d.scrollHeight - window.innerHeight) || 1;
+    return Math.min(100, Math.round(window.scrollY / max * 100)) >= 75;
+  }
+  function typing() { var a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); }   // never open over a box someone is typing in
+  function start() {
+    if (!phone) { show("load"); return; }
+    function check() {
+      if (done || !deep() || typing()) return;
+      window.removeEventListener("scroll", check);
+      show("scroll75");
+    }
+    window.addEventListener("scroll", check, { passive: true });
+    check();   // already past the mark (the Worker's answer came back late, or the page opened at a link to its foot)
+  }
+  if (!tok) { start(); return; }
   // a saved login: ask the Worker first, so paying members never see it (a lapsed or dead login still does)
   fetch("https://rln-tips.djs2303-bda.workers.dev/me", { headers: { Authorization: "Bearer " + tok }, cache: "no-store" })
     .then(function (r) { return r.json(); })
-    .then(function (j) { if (!(j && j.loggedIn && j.member)) show(); })
-    .catch(show);
+    .then(function (j) { if (!(j && j.loggedIn && j.member)) start(); })
+    .catch(function () { start(); });
 })();
 </script>
 </body>
