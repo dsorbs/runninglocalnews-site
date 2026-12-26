@@ -13,6 +13,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>window.rlq=window.rlq||[];window.rlTrack=window.rlTrack||function(){rlq.push([].slice.call(arguments))};</script>
 <script defer src="/rl.js"></script>
+<script>
+// Microsoft Clarity. Unlike the other pages, this one does not start it here. A login link and a return from Checkout
+// put a credential in the address (#rl_token=, ?session_id=), and Clarity records the address it starts on. So the
+// page's script at the end calls rlClarity() once it has taken those out, and this refuses if either is still there.
+window.rlClarity=function(){if(window.rlClarityOn||navigator.globalPrivacyControl===true||navigator.doNotTrack==="1")return;
+if(/rl_token=|session_id=/.test(location.href))return;window.rlClarityOn=1;
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ztne7ownfg");};
+</script>
 <link rel="preload" href="/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(/anton-latin-400-normal.woff2) format('woff2')}
@@ -180,7 +189,7 @@
             <p>Type the email you joined with and we'll send you a login link. No password.</p>
             <form class="mform" id="login-form">
               <label for="email">Email</label>
-              <div class="row"><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"><button class="btn dark" type="submit">Email me a link</button></div>
+              <div class="row"><input id="email" type="email" autocomplete="email" required placeholder="you@example.com" data-clarity-mask="true"><button class="btn dark" type="submit">Email me a link</button></div>
             </form>
             <p class="nudge" id="login-nudge"></p>
           </div>
@@ -193,8 +202,8 @@
       </div>
     </section>
 
-    <!-- ===== member: account ===== -->
-    <section id="account" hidden aria-labelledby="acct-title">
+    <!-- ===== member: account. Masked from Clarity as a whole, so anything added here is hidden too ===== -->
+    <section id="account" hidden aria-labelledby="acct-title" data-clarity-mask="true">
       <div class="kicker">Your membership</div>
       <h1 id="acct-title"><span class="hl">You're in, <span id="acct-name">member.</span></span></h1>
       <p class="lede" id="acct-lede">Thanks for paying for the reporting. Here's everything in one place.</p>
@@ -256,34 +265,52 @@
   function nudge(id, msg, bad){ var n = $(id); n.textContent = msg || ''; n.className = 'nudge' + (bad ? ' bad' : ''); }
   var qs = new URLSearchParams(location.search);
   var token = null, me = null, prices = [], period = 'month', trialDays = 0;
-  try {
-    var m = location.hash.match(/[#&]rl_token=([^&]+)/);
-    if (m) { token = m[1]; localStorage.setItem('rl_token', token); history.replaceState(null, '', location.pathname + location.search); }
-    else token = localStorage.getItem('rl_token');
-  } catch (e) {}
+
+  // ---- logging in from another page ----
+  // A "Log in" link on the homepage or an article comes here with ?back=<that page>. The emailed link is asked to come
+  // back HERE, with that page carried along in ?back=, and not to that page itself: those pages start Microsoft Clarity
+  // in their <head>, Clarity records the address it starts on, and the link puts the login token in the address. This
+  // page keeps the token, takes it out of the address and only then sends the member on.
+  var back = qs.get('back') || '', loginNote = qs.get('login') || '';
+  var bm = back.match(/\?login=(expired|failed)$/);   // the Worker adds ?login= to the very end, after our ?back=
+  if (bm) { back = back.slice(0, bm.index); loginNote = bm[1]; }
+  // onward: the page to go on to after a login. A path on this site (the same test as the Worker's safeBack) that
+  // is not this page, or nothing.
+  var onward = /^\/(?!\/)[A-Za-z0-9_\-./#?=&%]*$/.test(back) && !/^\/members(\/|\?|#|$)/.test(back) ? back : '';
+  var m = location.hash.match(/[#&]rl_token=([^&]+)/), kept = false;
+  if (m) {
+    token = m[1];
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}   // out of the address first, whatever happens next
+    try { localStorage.setItem('rl_token', token); kept = true; } catch (e) {}
+    if (kept && onward) { say('You\'re logged in. Taking you back…'); location.replace(onward); return; }
+  } else { try { token = localStorage.getItem('rl_token'); } catch (e) {} }
   function headers(json){ var h = {}; if (token) h['Authorization'] = 'Bearer ' + token; if (json) h['Content-Type'] = 'application/json'; return h; }
   function post(path, body){ return fetch(API + path, { method: 'POST', headers: headers(true), body: JSON.stringify(body || {}) }).then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); }); }
   function money(c){ return '$' + (c % 100 === 0 ? (c / 100) : (c / 100).toFixed(2)); }
   function fmtDate(iso){ if (!iso) return '—'; var d = new Date(iso); return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' }); }
   function cleanUrl(){ history.replaceState(null, '', location.pathname + (location.hash || '')); }
+  // Starts Microsoft Clarity (see rlClarity in the <head>) and, with a name, marks a step of the join funnel in it.
+  // Call it only after the address is clean. It does nothing for a browser that asks not to be tracked.
+  function clarityOn(step){ try { if (!window.rlClarity) return; rlClarity(); if (step && window.rlClarityOn) window.clarity('event', step); } catch (e) {} }
 
   // ---- after Stripe sends them back ----
   if (qs.get('checkout')) rlTrack('checkout_return', qs.get('checkout'));
   if (qs.get('checkout') === 'success' && qs.get('session_id')) {
     say('Finishing up your membership…');
     post('/billing/complete', { session_id: qs.get('session_id') }).then(function(x){
-      if (x.s === 200 && x.j.token) { token = x.j.token; try { localStorage.setItem('rl_token', token); } catch (e) {} say('You\'re in. Welcome to Running Local' + (x.j.plan === 'Founding' ? ', Founding Member' : '') + '. A welcome email with a login link for your other devices is on its way.'); cleanUrl(); loadMe(); }
-      else if (x.s === 200 && x.j.gift) { say('Thank you. Your gift went through.'); cleanUrl(); loadMe(); }
-      else { say('Your payment went through, but we couldn\'t finish signing you in automatically. Type your email below and we\'ll send a login link.', true); cleanUrl(); loadMe(); }
+      if (x.s === 200 && x.j.token) { token = x.j.token; try { localStorage.setItem('rl_token', token); } catch (e) {} say('You\'re in. Welcome to Running Local' + (x.j.plan === 'Founding' ? ', Founding Member' : '') + '. A welcome email with a login link for your other devices is on its way.'); cleanUrl(); clarityOn('join_complete'); loadMe(); }
+      else if (x.s === 200 && x.j.gift) { say('Thank you. Your gift went through.'); cleanUrl(); clarityOn(); loadMe(); }
+      else { say('Your payment went through, but we couldn\'t finish signing you in automatically. Type your email below and we\'ll send a login link.', true); cleanUrl(); clarityOn(); loadMe(); }
     }).catch(function(){ say('Your payment went through, but we couldn\'t reach the members server. Type your email below and we\'ll send a login link.', true); loadMe(); });
   } else {
     if (qs.get('checkout') === 'cancel') say('No charge was made. Whenever you\'re ready.');
     if (qs.get('gift') === 'thanks') { say('Thank you. Your gift went through.'); if (qs.get('session_id')) post('/billing/complete', { session_id: qs.get('session_id') }).catch(function(){}); }
     if (qs.get('discord') === 'linked') say('Discord connected. You\'re in the Newsroom; it\'s in your Discord app now.');
     if (qs.get('discord') === 'failed') say('Discord didn\'t connect. Try again; if it keeps failing, email hello@runninglocalnews.com.', true);
-    if (qs.get('login') === 'expired') say('That login link has expired or was already used. Request a fresh one below.', true);
-    if (qs.get('login') === 'failed') say('That login didn\'t go through. Try again below.', true);
+    if (loginNote === 'expired') say('That login link has expired or was already used. Request a fresh one below.', true);
+    if (loginNote === 'failed') say('That login didn\'t go through. Try again below.', true);
     if (qs.toString()) cleanUrl();
+    clarityOn(qs.get('checkout') === 'cancel' ? 'checkout_cancel' : '');
     loadMe();
   }
 
@@ -364,7 +391,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-join]'), function(b){
     b.addEventListener('click', function(){
       var key = b.getAttribute('data-join') + '_' + period;
-      rlTrack('join_click', key);
+      rlTrack('join_click', key); clarityOn('join_click');
       if (!find(key)) { nudge('join-nudge', 'That plan isn\'t available yet.', true); return; }
       b.disabled = true; nudge('join-nudge', 'Taking you to checkout…');
       post('/billing/checkout', { key: key }).then(function(x){
@@ -382,7 +409,7 @@
     var email = $('email').value.trim(); if (!email) return;
     var btn = this.querySelector('button'); btn.disabled = true; nudge('login-nudge', 'Sending…');
     rlTrack('login_request');
-    post('/auth/email', { email: email, back: qs.get('back') || '/members/' }).then(function(x){
+    post('/auth/email', { email: email, back: onward ? '/members/?back=' + encodeURIComponent(onward) : '/members/' }).then(function(x){
       btn.disabled = false;
       if (x.s === 200) nudge('login-nudge', 'Check your email for the link. It works once and expires in 20 minutes. (No email? Look in spam, or try the address you paid with.)');
       else nudge('login-nudge', x.j.error || 'That didn\'t work. Try again.', true);
